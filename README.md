@@ -40,8 +40,8 @@ app accepts it: it stays sharp at any size.
 
 | File | For |
 |---|---|
-| `avatar-dark-1024.png` | GitHub, LinkedIn, WhatsApp, Instagram profile pictures |
-| `avatar-light-1024.png` | The same, where a light picture fits better |
+| `avatar-dark-1024.png` (and `.svg`) | GitHub, LinkedIn, WhatsApp, Instagram profile pictures |
+| `avatar-light-1024.png` (and `.svg`) | The same, where a light picture fits better |
 | `favicon.svg`, `favicon.ico` | Browser tabs |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Phone home screens |
 

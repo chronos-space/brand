@@ -134,8 +134,10 @@ def icons(env):
     icons_dir = LOGO / "icons"
     night, paper = C["lab-night"], C["lab-paper"]
     # Profile pictures (GitHub, LinkedIn, WhatsApp...): square, they crop to a circle.
-    save_png(render(icon_svg(night, padding=0.2), env, width=1024), icons_dir / "avatar-dark-1024.png")
-    save_png(render(icon_svg(paper, padding=0.2), env, width=1024), icons_dir / "avatar-light-1024.png")
+    for name, background in [("dark", night), ("light", paper)]:
+        svg = icon_svg(background, padding=0.2)
+        write(icons_dir / f"avatar-{name}.svg", svg)
+        save_png(render(svg, env, width=1024), icons_dir / f"avatar-{name}-1024.png")
     # Browser and phone icons.
     favicon = icon_svg(None, size=64, padding=0.04)
     write(icons_dir / "favicon.svg", favicon)
