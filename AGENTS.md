@@ -33,54 +33,42 @@ The essentials:
 
 ## This project
 
-<!--
-Fill in this section when the project is set up, and keep it current. An
-agent setting up the repo should write it. Delete these comments once done.
--->
+**What it is:** the Chronos brand kit: logos, colours, fonts and templates
+for anyone making something with the Chronos name on it.
 
-**What it is:** one or two sentences.
-
-**Stack:** language, framework, database, hosting.
+**Stack:** SVG and PNG files, built by one Python script
+(`scripts/build.py`) with `rsvg-convert`. No app, no CI build.
 
 ### Commands
 
 | What | Command |
 |---|---|
-| Install | |
-| Run locally | |
-| Format and lint | |
-| Test | |
-| **Everything CI runs (run before every push)** | |
+| Install | `sudo apt install librsvg2-bin` (or `brew install librsvg`), `pip install pillow fonttools brotli` |
+| Rebuild every generated file | `python3 scripts/build.py` |
+| **Before every push** | `python3 scripts/build.py`, then look at the changed PNGs |
 
 ### Structure
 
 ```
-folder/   what lives here
+logo/svg/      the logos; the two *-red.svg files are the sources
+logo/png/      generated PNGs; logo/icons/: generated avatars and icons
+colours/       colours.json (source) and colours.css (generated)
+fonts/         the web fonts and their licences
+templates/     generated, ready-to-use social and banner templates
+scripts/       build.py (builds everything), trace.py (traced the logos)
+source/        the original raster the logos were traced from
 ```
 
 ### Conventions
 
-- Anything an agent should know that isn't obvious from the code: naming,
-  patterns to follow, things not to touch.
-
+- **Don't change the logo's shapes or colours** without the owners'
+  approval: the brand is theirs. Open decisions are listed in the README.
+- **Never edit generated files by hand** (anything `build.py` writes). Change
+  the source and rebuild, and commit the sources and the rebuilt files
+  together.
+- Templates only use facts the website already states. Don't invent
+  taglines, contact details or claims.
+- Not open source: keep `LICENSE` as it is.
 - CodeRabbit, an AI reviewer, comments on ready pull requests
   (`.coderabbit.yaml`). Address its comments: fix what's right, and reply
   with the reason when you disagree. It never counts as an approval.
-
-### Setting up a new project (for the agent doing it)
-
-While this repo is new, set it up in separate, small pull requests:
-
-1. The project skeleton for the chosen stack, in its standard layout.
-2. Formatting and linting, with one command that checks both.
-3. Tests, and **one command that runs everything CI runs** (for example
-   `npm run check` or `make check`).
-4. A CI workflow (`.github/workflows/ci.yml`) that runs that command on pull
-   requests and on pushes to `main` only, on `ubuntu-latest`, with
-   `concurrency` (`cancel-in-progress: true`), `paths` filters and a
-   `timeout-minutes`. Actions minutes are shared and limited: see "Keep CI
-   cheap" in the org rules.
-5. `.github/dependabot.yml` for the stack's package ecosystems and
-   `github-actions`, labelled `type: dependencies`.
-6. `.env.example`, if the project needs configuration.
-7. The "This project" section above, and the README.

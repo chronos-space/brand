@@ -1,0 +1,20 @@
+{
+  "about": "Chronos colours. The logo red comes from the designer's logo file; the rest are the website's (src/styles/laboratory.css for the dark pages, src/styles/design.css for the light rover story). scripts/build.py makes colours.css from this file.",
+  "colours": {
+    "logo-red": { "hex": "#b12129", "use": "The logo only" },
+    "lab-red": { "hex": "#9c3231", "use": "Accent: buttons, highlights, the red word in a headline" },
+    "lab-blue": { "hex": "#3c82a2", "use": "Second accent: links, diagrams" },
+    "lab-night": { "hex": "#08151e", "use": "Main background (dark)" },
+    "lab-surface": { "hex": "#0d202c", "use": "Cards and panels on the dark background" },
+    "lab-midnight": { "hex": "#243b49", "use": "Borders and raised elements on dark" },
+    "lab-paper": { "hex": "#e3ecef", "use": "Text on dark; light background" },
+    "lab-muted": { "hex": "#98b0bd", "use": "Secondary text and labels on dark" },
+    "lab-rule": { "hex": "#83a9bc28", "use": "Hairlines and grids on dark (16% opacity)" },
+    "light-paper": { "hex": "#f3f2ed", "use": "Light background (rover story)" },
+    "light-cream": { "hex": "#eae9e2", "use": "Panels on the light background" },
+    "light-ink": { "hex": "#282d2e", "use": "Text on light" },
+    "light-gray": { "hex": "#747875", "use": "Secondary text on light" },
+    "light-line": { "hex": "#d4d5cd", "use": "Hairlines on light" },
+    "light-sage": { "hex": "#536861", "use": "Accent on light" }
+  }
+}
