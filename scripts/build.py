@@ -252,10 +252,12 @@ TEMPLATES = {
         "Chronos LinkedIn banner",
     ),
     # GitHub: the org profile banner, and repos' social preview (Settings > Social preview).
+    # The banner is shown as small as 450 px wide (a tablet in portrait, a
+    # phone), so its text is large.
     "github-banner-1280x400": lambda: page(
         1280, 400,
-        mark(1060, 200, 260) + wordmark(72, 72, 300) + label(72, 250, 18)
-        + headline(66, 340, 64, ONE_LINE),
+        mark(1080, 200, 280) + wordmark(72, 60, 440) + label(72, 238, 24)
+        + headline(64, 340, 96, ONE_LINE),
         "Chronos on GitHub",
     ),
     "github-social-preview-1280x640": lambda: page(
