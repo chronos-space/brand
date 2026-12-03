@@ -1,0 +1,18 @@
+/* Generated from colours.json by scripts/build.py. Don't edit by hand. */
+:root {
+  --chronos-logo-red: #b12129; /* The logo only */
+  --chronos-lab-red: #9c3231; /* Accent: buttons, highlights, the red word in a headline */
+  --chronos-lab-blue: #3c82a2; /* Second accent: links, diagrams */
+  --chronos-lab-night: #08151e; /* Main background (dark) */
+  --chronos-lab-surface: #0d202c; /* Cards and panels on the dark background */
+  --chronos-lab-midnight: #243b49; /* Borders and raised elements on dark */
+  --chronos-lab-paper: #e3ecef; /* Text on dark; light background */
+  --chronos-lab-muted: #98b0bd; /* Secondary text and labels on dark */
+  --chronos-lab-rule: #83a9bc28; /* Hairlines and grids on dark (16% opacity) */
+  --chronos-light-paper: #f3f2ed; /* Light background (rover story) */
+  --chronos-light-cream: #eae9e2; /* Panels on the light background */
+  --chronos-light-ink: #282d2e; /* Text on light */
+  --chronos-light-gray: #747875; /* Secondary text on light */
+  --chronos-light-line: #d4d5cd; /* Hairlines on light */
+  --chronos-light-sage: #536861; /* Accent on light */
+}

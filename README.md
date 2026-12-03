@@ -1,33 +1,129 @@
-# Project name
+# Chronos brand kit
 
-One or two sentences on what this project does, and who it's for.
+The Chronos logos, colours, fonts and ready-made templates, in one place.
+Take them from here rather than from old files on your laptop, so everything
+we publish matches.
 
-## Getting started
+![Chronos](templates/link-preview-1200x630.png)
 
-<!-- Requirements, then the commands to install, run and test the project. -->
+## Open decisions
+
+These are for the team to settle. Until then, the kit uses what the website
+uses.
+
+1. **The official name.** The website says "Chronos", "CHRONOS LAB" and
+   "Chronos lab"; GitHub says "Chronos Space". Pick one and use it everywhere.
+2. **One logo.** This kit uses the red CHRONOS wordmark with the gear "O" (the
+   website's). The amber hourglass on the GitHub organisation was generated
+   and isn't the brand; it's being replaced with the gear.
+3. **The logo red.** The designer's gear file is `#b12129`; the wordmark on the
+   website is a slightly darker `#a40f16`; the website's accent red is
+   `#9c3231`. The kit uses `#b12129` for the logo. Confirm it, or send the
+   designer's exact value.
+4. **The original vector files.** The SVGs here were traced from the website's
+   2170 px PNG (`source/`), as close as a trace gets (98% overlap). If the
+   designer has the original SVG, PDF or AI file, it should replace them.
+
+## The logo
+
+| | File | Use it for |
+|---|---|---|
+| ![Wordmark](logo/png/chronos-wordmark-red-600w.png) | [`logo/svg/chronos-wordmark-red.svg`](logo/svg/chronos-wordmark-red.svg) | The main logo: documents, slides, the website |
+| | `chronos-wordmark-white.svg`, `-black.svg` | On photos or coloured backgrounds; one-colour printing |
+| ![Gear](logo/png/chronos-mark-red-64.png) | [`logo/svg/chronos-mark-red.svg`](logo/svg/chronos-mark-red.svg) | Where the full name doesn't fit: icons, stamps, merch |
+| | `chronos-mark-white.svg`, `-black.svg` | Same, on colour or in one colour |
+
+PNGs in several sizes are in [`logo/png/`](logo/png). Use the SVG whenever the
+app accepts it: it stays sharp at any size.
+
+**Profile pictures and icons** are in [`logo/icons/`](logo/icons):
+
+| File | For |
+|---|---|
+| `avatar-dark-1024.png` (and `.svg`) | GitHub, LinkedIn, WhatsApp, Instagram profile pictures |
+| `avatar-light-1024.png` (and `.svg`) | The same, where a light picture fits better |
+| `favicon.svg`, `favicon.ico` | Browser tabs |
+| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Phone home screens |
+
+**Dos and don'ts**
+
+- Leave space around the logo: at least the height of one gear tooth on every
+  side.
+- Use the red logo on dark or light backgrounds, and the white or black one on
+  photos and colours.
+- Don't stretch, rotate, recolour, outline or add effects to it, and don't
+  rebuild the wordmark in another font.
+- Smallest sizes: the wordmark 120 px wide on screen (25 mm in print); the
+  gear 16 px.
+
+## Colours
+
+| Name | Hex | Use |
+|---|---|---|
+| Logo red | `#b12129` | The logo only |
+| Lab red | `#9c3231` | Accent: buttons, highlights, the red word in a headline |
+| Lab blue | `#3c82a2` | Second accent: links, diagrams |
+| Lab night | `#08151e` | Main background |
+| Lab surface | `#0d202c` | Cards and panels on the dark background |
+| Lab midnight | `#243b49` | Borders on dark |
+| Lab paper | `#e3ecef` | Text on dark; light background |
+| Lab muted | `#98b0bd` | Secondary text and labels on dark |
+
+The website is mostly dark: night background, paper text, red accents. The
+rover story pages use a light set. Every colour, with what it's for, is in
+[`colours/colours.json`](colours/colours.json), and as CSS variables in
+[`colours/colours.css`](colours/colours.css).
+
+## Fonts
+
+- **Space Grotesk** for headlines and text. Headlines are bold, in capitals,
+  and set tight.
+- **DM Mono** for small labels, in capitals with wide spacing.
+
+Both are free ([SIL Open Font License](fonts/README.md)). To install them on
+your laptop, download them from Google Fonts:
+[Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk),
+[DM Mono](https://fonts.google.com/specimen/DM+Mono). The web versions the
+website uses are in [`fonts/`](fonts).
+
+## Templates
+
+In [`templates/`](templates): the PNG is ready to post; open the SVG in Figma
+or Inkscape to change the text. Install the two fonts first.
+
+| Template | Size | For |
+|---|---|---|
+| `link-preview-1200x630` | 1200 × 630 | The picture shown when a link is shared (WhatsApp, LinkedIn, Slack) |
+| `social-post-1080x1080` | 1080 × 1080 | Instagram, LinkedIn and X posts |
+| `linkedin-banner-1584x396` | 1584 × 396 | The LinkedIn page banner |
+| `github-banner-1280x400` | 1280 × 400 | The GitHub organisation page |
+| `github-social-preview-1280x640` | 1280 × 640 | A repo's preview picture (the repo's Settings > Social preview) |
+
+Coming once the name and logo are settled: slides, a letterhead and an email
+signature.
+
+## Changing the kit
+
+Edit the sources, then rebuild everything else:
 
 ```bash
-# install
-# run locally
-# run everything CI runs, before every push
+python3 scripts/build.py
 ```
 
-## How we work
+- **Sources:** the two red SVGs in `logo/svg/`, `colours/colours.json`, the
+  fonts, and the template designs in `scripts/build.py`.
+- **Generated** (don't edit by hand): the other SVGs and every PNG,
+  `colours/colours.css`, and `templates/`.
+- **Needs:** `rsvg-convert` (`sudo apt install librsvg2-bin`, or
+  `brew install librsvg`) and Python 3 with `pip install pillow fonttools brotli`.
+  `scripts/trace.py` traced the logos from `source/` (it also needs
+  `opencv-python`); it won't be needed once the designer's vectors are here.
 
-This project follows the [Chronos Space contributing guide](https://github.com/chronos-space/.github/blob/main/CONTRIBUTING.md):
+Changes go through a pull request, like every chronos-space repo: see the
+[contributing guide](https://github.com/chronos-space/.github/blob/main/CONTRIBUTING.md).
 
-- **`main` only changes through approved pull requests.** Work on a branch and open a pull request. Fill in the template, then wait for another reviewer to approve it: the `approval` check turns green. Direct pushes to `main`, and pull requests merged before they're ready, are undone automatically by the `main-guard` workflow.
-- **No secrets in the code.** Every push is scanned by the `secret-scan` workflow. Keep keys in environment variables or an ignored `.env` file.
-- **Track work in issues.** Bugs, ideas and follow-ups go in GitHub issues with `type: ...` labels, not in TODO comments.
-- **Set up your laptop once.** The git hooks catch mistakes before anything leaves your laptop, and update themselves. See [Set up your laptop](https://github.com/chronos-space/.github/blob/main/CONTRIBUTING.md#set-up-your-laptop-once).
-- **AI agents** follow [`AGENTS.md`](AGENTS.md). Claude Code also loads the org's rules and guard hooks through `.claude/settings.json`.
-- **Decisions** worth remembering are recorded in [`docs/adr/`](docs/adr).
-- **The guard workflows are shared.** The files in `.github/workflows/` named `main-guard`, `pr-approval` and `secret-scan` only call the org's shared workflows in [chronos-space/.github](https://github.com/chronos-space/.github), so they stay up to date on their own. Don't edit or delete them.
+## Licence
 
-## Releasing
-
-Releases use [semantic versions](https://semver.org). Release notes are written from the merged pull requests and grouped by their `type: ...` labels:
-
-```bash
-gh release create v1.2.0 --generate-notes
-```
+The Chronos name, logos and templates are not open source: see
+[LICENSE](LICENSE). You may use the logo, unchanged, to refer to Chronos.
+The fonts are under their own free licence.
