@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# CodeRabbit: an AI reviewer that comments on every pull request. It's an
+# extra pair of eyes, not a gatekeeper: approvals still come from the repo's
+# admins (the `approval` check and the "Protect main" ruleset ignore bots).
+# Talk to it in a pull request comment, e.g. `@coderabbitai review`.
+# It's free for public repos; the org installs it on public repos only.
+# Settings: https://docs.coderabbit.ai/reference/configuration
+#
+# Projects: add path_filters for your generated files and path_instructions
+# for your own conventions.
+
+language: en-US
+tone_instructions: >-
+  Be brief and concrete. Point out real bugs, security problems and missing
+  tests; skip style nitpicks that the project's formatter and linters enforce.
+
+reviews:
+  # Fewer, more important comments.
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  collapse_walkthrough: true
+  sequence_diagrams: false
+  poem: false
+
+  auto_review:
+    enabled: true
+    # Like CI: wait until a pull request is ready for review.
+    drafts: false
+    # Review every push: by default it pauses after 5 reviewed commits.
+    auto_pause_after_reviewed_commits: 0
+    # The default branch (main) is always reviewed; also review pull requests
+    # into a `development` branch if the project uses one.
+    base_branches:
+      - development
+
+  # Lockfiles and build output: nothing useful to review.
+  path_filters:
+    - "!**/package-lock.json"
+    - "!**/pnpm-lock.yaml"
+    - "!**/yarn.lock"
+    - "!**/poetry.lock"
+    - "!**/Cargo.lock"
+    - "!**/go.sum"
+    - "!dist/**"
+    - "!build/**"
+
+  path_instructions:
+    - path: ".github/workflows/**"
+      instructions: >-
+        Actions must be pinned to full commit SHAs (org policy). Don't edit the
+        org guard workflows (main-guard, pr-approval, secret-scan, dco,
+        scorecard); they're managed by chronos-space/.github.
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    # AGENTS.md (this repo's rules) is read by default; add the org's rules.
+    filePatterns:
+      - "**/AGENTS.md"
+      - ".github:guardrails/agent/RULES.md"
+
+chat:
+  auto_reply: true
