@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronos email signature</title>
+<!--
+  The Chronos email signature, in three styles. Open this file in a browser,
+  fill in your details, and copy the style you want into your mail app.
+  Nothing you type leaves your browser.
+
+  The signatures are email code: tables and inline styles, since mail apps
+  ignore stylesheets and web fonts. The logos load from this public repo
+  (logo/png/), so keep those files where they are.
+-->
+<style>
+  :root {
+    --night: #08151e; --ink: #142b38; --text: #243b49; --muted: #5d6d76;
+    --red: #9c3231; --line: #d6e0e4; --page: #eef2f3; --ok: #2f7a4b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 36px 16px 64px; }
+  .eyebrow { font: 700 11px/1 ui-monospace, Menlo, monospace; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--red); }
+  h1 { margin: 10px 0 6px; font-size: 26px; line-height: 1.2; }
+  h2 { margin: 0; font-size: 18px; }
+  .lede { margin: 0 0 24px; color: var(--muted); max-width: 760px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px; margin-bottom: 22px; }
+
+  /* Your details */
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px; margin-top: 14px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  label small { font-weight: 400; color: var(--muted); }
+  input { width: 100%; font: 15px/1.3 system-ui, sans-serif; padding: 9px 11px;
+    border: 1px solid #b8c4ca; border-radius: 8px; color: var(--ink); background: #fff; }
+  input:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); }
+  .hint { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+
+  /* The styles */
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 4px; }
+  .tag { font: 700 10px/1 ui-monospace, Menlo, monospace; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--red); }
+  .why { margin: 0 0 14px; color: var(--muted); font-size: 14px; max-width: 820px; }
+  .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 860px) { .panes { grid-template-columns: 1fr; } }
+  .pane { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .pane-label { font: 600 11px/1 system-ui, sans-serif; letter-spacing: .06em;
+    text-transform: uppercase; padding: 8px 12px; background: #f7f9fa; color: var(--muted);
+    border-bottom: 1px solid var(--line); }
+  .pane-body { padding: 18px; overflow-x: auto; background: #fff; }
+  .pane.dark { border-color: #3c4043; }
+  .pane.dark .pane-label { background: #2d2e30; color: #9aa0a6; border-color: #3c4043; }
+  /* Dark mode, approximately: most mail apps flip an email's light colours to
+     dark ones and leave pictures alone. Inverting, then inverting the images
+     back, imitates that. */
+  .pane.dark .pane-body { filter: invert(1) hue-rotate(180deg); }
+  .pane.dark .pane-body img { filter: invert(1) hue-rotate(180deg); }
+  .greeting { margin: 0 0 14px; font: 14px/1.5 Arial, sans-serif; color: #3b4a52; }
+  .actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; align-items: center; }
+  button { font: 600 13px/1 system-ui, sans-serif; padding: 10px 14px; border-radius: 8px;
+    cursor: pointer; border: 1px solid var(--red); }
+  .primary { background: var(--red); color: #fff; }
+  .primary:hover { background: #86292a; }
+  .secondary { background: #fff; color: var(--red); }
+  .secondary:hover { background: #fbf3f3; }
+  .status { font-size: 13px; color: var(--ok); }
+
+  /* Setup */
+  .setup h2 { margin-bottom: 8px; }
+  .setup h3 { margin: 18px 0 6px; font-size: 15px; }
+  .setup ol { margin: 0; padding-left: 20px; }
+  .setup li { margin: 4px 0; }
+  code { font: 13px ui-monospace, Menlo, monospace; background: #f7f9fa;
+    border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Chronos brand kit · Email signature</div>
+  <h1>Make your email signature</h1>
+  <p class="lede">Fill in your details, pick a style, and copy it into your mail app. There are three styles; they share the colours, the type and the tagline, so any of them is on brand. A good pair: <b>Gear</b> for new emails and <b>Type only</b> for replies, so long threads don't repeat the logo.</p>
+
+  <section class="card" aria-labelledby="details-title">
+    <h2 id="details-title">Your details</h2>
+    <div class="fields">
+      <div><label for="f-name">Full name</label><input id="f-name" autocomplete="name" placeholder="Your Name"></div>
+      <div><label for="f-role">Role</label><input id="f-role" autocomplete="organization-title" placeholder="Your role"></div>
+      <div><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div><label for="f-phone">Phone <small>(optional)</small></label><input id="f-phone" type="tel" autocomplete="tel" placeholder="+961 00 000 000"></div>
+      <div><label for="f-web">Website <small>(optional)</small></label><input id="f-web" type="url" autocomplete="url" placeholder="example.com"></div>
+    </div>
+    <p class="hint">Until you type, the previews show example details. Once you do, an empty phone or website is left out. What you type stays in this browser.</p>
+  </section>
+
+  <section class="card" aria-labelledby="s-gear">
+    <div class="head"><h2 id="s-gear">Gear</h2><span class="tag">compact · for new emails</span></div>
+    <p class="why">The red gear beside your name, a red rule, your contacts on two lines, and the lab's tagline under a hairline. The most compact with a logo.</p>
+    <div class="panes">
+      <div class="pane"><div class="pane-label">Light mail</div><div class="pane-body"><p class="greeting">Best regards,</p><div class="sig" data-style="gear"></div></div></div>
+      <div class="pane dark" aria-hidden="true"><div class="pane-label">Dark mode (approximate)</div><div class="pane-body"><p class="greeting">Best regards,</p><div class="sig" data-style="gear"></div></div></div>
+    </div>
+    <div class="actions">
+      <button class="primary" type="button" data-copy="gear">Copy signature</button>
+      <button class="secondary" type="button" data-copy-html="gear">Copy HTML code</button>
+      <span class="status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="s-wordmark">
+    <div class="head"><h2 id="s-wordmark">Wordmark</h2><span class="tag">closest to the website</span></div>
+    <p class="why">The CHRONOS wordmark first, then a short red rule, your name and role, and your contacts with the lab's monospace labels. The tallest of the three.</p>
+    <div class="panes">
+      <div class="pane"><div class="pane-label">Light mail</div><div class="pane-body"><p class="greeting">Best regards,</p><div class="sig" data-style="wordmark"></div></div></div>
+      <div class="pane dark" aria-hidden="true"><div class="pane-label">Dark mode (approximate)</div><div class="pane-body"><p class="greeting">Best regards,</p><div class="sig" data-style="wordmark"></div></div></div>
+    </div>
+    <div class="actions">
+      <button class="primary" type="button" data-copy="wordmark">Copy signature</button>
+      <button class="secondary" type="button" data-copy-html="wordmark">Copy HTML code</button>
+      <span class="status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="s-type">
+    <div class="head"><h2 id="s-type">Type only</h2><span class="tag">no images · for replies</span></div>
+    <p class="why">CHRONOS in spaced red letters, with no pictures to load or block. It looks the same everywhere, including apps that hide images from new senders.</p>
+    <div class="panes">
+      <div class="pane"><div class="pane-label">Light mail</div><div class="pane-body"><p class="greeting">Best regards,</p><div class="sig" data-style="type"></div></div></div>
+      <div class="pane dark" aria-hidden="true"><div class="pane-label">Dark mode (approximate)</div><div class="pane-body"><p class="greeting">Best regards,</p><div class="sig" data-style="type"></div></div></div>
+    </div>
+    <div class="actions">
+      <button class="primary" type="button" data-copy="type">Copy signature</button>
+      <button class="secondary" type="button" data-copy-html="type">Copy HTML code</button>
+      <span class="status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="card setup" aria-labelledby="setup-title">
+    <h2 id="setup-title">Add it to your mail app</h2>
+    <h3>Gmail</h3>
+    <ol>
+      <li>Click <b>Copy signature</b> under the style you want.</li>
+      <li>In Gmail: <b>Settings</b> (gear icon) → <b>See all settings</b> → <b>General</b> → <b>Signature</b> → <b>Create new</b>. Name it, for example <code>Chronos</code>, click in the box and paste (<code>Ctrl+V</code>, or <code>Cmd+V</code> on a Mac).</li>
+      <li>For a separate reply signature, create a second one (for example <code>Chronos reply</code>) with <b>Type only</b>.</li>
+      <li>Under <b>Signature defaults</b>, pick one for new emails and one for replies and forwards.</li>
+      <li>Scroll to the bottom and click <b>Save Changes</b>.</li>
+    </ol>
+    <h3>Outlook (web, or the new Outlook)</h3>
+    <ol>
+      <li><b>Settings</b> → <b>Accounts</b> → <b>Signatures</b> → <b>New signature</b>, and paste.</li>
+      <li>Choose the defaults for new messages and for replies and forwards, then <b>Save</b>.</li>
+    </ol>
+    <h3>Apple Mail, Thunderbird</h3>
+    <ol>
+      <li><b>Apple Mail:</b> Settings → Signatures → <b>+</b>, then paste. Untick <b>Always match my default message font</b>.</li>
+      <li><b>Thunderbird:</b> Account Settings → tick <b>Use HTML</b>, then paste what <b>Copy HTML code</b> copied.</li>
+    </ol>
+    <p class="hint">Mail apps don't load web fonts, so most readers see Arial instead of Space Grotesk; the styles are designed for that. Send yourself a test email to check it before you use it.</p>
+  </section>
+</main>
+
+<script>
+  // The logos, from this repo on GitHub. Mail apps need full addresses.
+  const ASSETS = "https://raw.githubusercontent.com/chronos-space/brand/main/logo/png/";
+  const ORG = "https://github.com/chronos-space";
+  const C = { ink: "#142b38", text: "#243b49", muted: "#5d6d76", red: "#9c3231",
+    faint: "#71787d", rule: "#d6e0e4", divider: "#b8c4ca" };
+  const SANS = "font-family:'Space Grotesk',Arial,Helvetica,sans-serif;";
+  const MONO = "font-family:'DM Mono','Courier New',monospace;";
+  const FIELDS = ["name", "role", "email", "phone", "web"];
+  const OPTIONAL = ["phone", "web"];
+  const STORE = "chronos-signature-details";
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const input = (f) => document.getElementById("f-" + f);
+
+  // The details to show: what was typed, or the example while nothing is.
+  function details() {
+    const typed = Object.fromEntries(FIELDS.map((f) => [f, input(f).value.trim()]));
+    const started = FIELDS.some((f) => typed[f]);
+    const d = {};
+    for (const f of FIELDS) {
+      d[f] = typed[f] || (started && OPTIONAL.includes(f) ? "" : input(f).placeholder);
+    }
+    return d;
+  }
+
+  // Each contact as { label, text, href }, ready to place in a style.
+  function contacts(d) {
+    const list = [{ key: "email", label: "EMAIL", short: "E", text: d.email, href: "mailto:" + d.email }];
+    if (d.phone) list.push({ key: "phone", label: "PHONE", short: "T", text: d.phone,
+      href: "tel:" + d.phone.replace(/[^+\d]/g, "") });
+    if (d.web) list.push({ key: "web", label: "WEB", short: "W", text: d.web.replace(/^https?:\/\//, "").replace(/\/$/, ""),
+      href: /^https?:\/\//.test(d.web) ? d.web : "https://" + d.web });
+    return list;
+  }
+  const link = (c, color) =>
+    `<a href="${esc(c.href)}" style="color:${color};text-decoration:none;white-space:nowrap;">${esc(c.text)}</a>`;
+  const label = (text) =>
+    `<span style="${MONO}font-size:10px;font-weight:700;letter-spacing:1px;color:${C.red};">${text}</span>`;
+  const tagline = (pad) =>
+    `<td style="${MONO}font-size:10px;line-height:14px;letter-spacing:1.4px;color:${C.faint};padding:${pad};">INDEPENDENT ENGINEERING LAB&nbsp;&middot;&nbsp;LEBANON&nbsp;&nbsp;&nbsp;<span style="color:${C.red};font-weight:700;white-space:nowrap;">BUILD&nbsp;WHAT&nbsp;STAYS.</span></td>`;
+  const table = (body, extra = "") =>
+    `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;${SANS}${extra}">${body}</table>`;
+
+  const STYLES = {
+    gear(d) {
+      const [email, ...rest] = contacts(d);
+      const sep = `&nbsp;&nbsp;<span style="color:${C.divider};">|</span>&nbsp;&nbsp;`;
+      const lines = [label("E") + "&nbsp;" + link(email, C.text)];
+      if (rest.length) lines.push(rest.map((c) => label(c.short) + "&nbsp;" + link(c, C.text)).join(sep));
+      return table(
+        `<tr>
+          <td valign="middle" style="padding:0 12px 0 0;"><a href="${ORG}" style="text-decoration:none;"><img src="${ASSETS}chronos-mark-red-256.png" width="64" height="64" alt="Chronos" style="display:block;width:64px;height:64px;border:0;"></a></td>
+          <td valign="middle" style="border-left:2px solid ${C.red};padding:1px 0 1px 12px;">
+            <div style="font-size:16px;line-height:21px;font-weight:700;color:${C.ink};letter-spacing:-0.2px;">${esc(d.name)}</div>
+            <div style="font-size:13px;line-height:19px;color:${C.muted};">${esc(d.role)}, <span style="color:${C.red};font-weight:700;">Chronos</span></div>
+            <div style="font-size:12px;line-height:19px;color:${C.text};padding-top:4px;">${lines.join("<br>")}</div>
+          </td>
+        </tr>
+        <tr><td colspan="2" style="padding:10px 0 0 0;">${table(`<tr><td style="border-top:1px solid ${C.rule};padding:0;font-size:0;line-height:0;">&nbsp;</td></tr><tr>${tagline("8px 0 0 0")}</tr>`, "width:100%;")}</td></tr>`);
+    },
+
+    wordmark(d) {
+      const rows = contacts(d).map((c) =>
+        `${label(c.label)}${"&nbsp;".repeat(c.key === "web" ? 4 : 2)}${link(c, C.text)}`).join("<br>");
+      return table(
+        `<tr><td style="padding:0 0 12px 0;"><a href="${ORG}" style="text-decoration:none;"><img src="${ASSETS}chronos-wordmark-red-600w.png" width="150" height="40" alt="CHRONOS" style="display:block;width:150px;height:40px;border:0;"></a></td></tr>
+        <tr><td style="padding:0 0 10px 0;"><table cellpadding="0" cellspacing="0" border="0" role="presentation"><tr><td width="32" height="2" style="width:32px;height:2px;background:${C.red};font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+        <tr><td style="font-size:16px;line-height:21px;font-weight:700;color:${C.ink};letter-spacing:-0.2px;">${esc(d.name)}</td></tr>
+        <tr><td style="font-size:13px;line-height:19px;color:${C.muted};padding:0 0 10px 0;">${esc(d.role)}</td></tr>
+        <tr><td style="font-size:13px;line-height:20px;color:${C.text};">${rows}</td></tr>
+        <tr>${tagline("12px 0 0 0")}</tr>`);
+    },
+
+    type(d) {
+      const slash = `&nbsp;&nbsp;<span style="color:${C.red};">/</span>&nbsp;&nbsp;`;
+      return table(
+        `<tr><td style="font-size:15px;line-height:18px;font-weight:700;letter-spacing:5px;color:${C.red};padding:0 0 8px 0;">CHRONOS</td></tr>
+        <tr><td style="font-size:15px;line-height:20px;font-weight:700;color:${C.ink};">${esc(d.name)}&nbsp;<span style="font-weight:400;color:${C.muted};">&middot;&nbsp;${esc(d.role)}</span></td></tr>
+        <tr><td style="font-size:13px;line-height:20px;color:${C.text};padding:2px 0 0 0;">${contacts(d).map((c) => link(c, C.text)).join(slash)}</td></tr>
+        <tr>${tagline("8px 0 0 0")}</tr>`);
+    },
+  };
+
+  function render() {
+    const d = details();
+    document.querySelectorAll(".sig").forEach((el) => { el.innerHTML = STYLES[el.dataset.style](d); });
+    try {
+      localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(FIELDS.map((f) => [f, input(f).value]))));
+    } catch (e) { /* private window or storage off: nothing to keep */ }
+  }
+
+  function say(btn, msg) {
+    const status = btn.parentElement.querySelector(".status");
+    status.textContent = msg;
+    clearTimeout(status.t);
+    status.t = setTimeout(() => (status.textContent = ""), 4000);
+  }
+
+  // Copy as rich text (what mail apps paste), from the light preview.
+  document.querySelectorAll("[data-copy]").forEach((btn) => btn.addEventListener("click", () => {
+    const sig = document.querySelector(`.pane:not(.dark) .sig[data-style="${btn.dataset.copy}"]`);
+    const range = document.createRange();
+    range.selectNodeContents(sig);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    sel.removeAllRanges();
+    say(btn, ok ? "Copied. Paste it into your mail app's signature box."
+                : "Couldn't copy: select the signature with the mouse and press Ctrl+C.");
+  }));
+
+  // Copy the HTML code, for apps that take code (Thunderbird).
+  document.querySelectorAll("[data-copy-html]").forEach((btn) => btn.addEventListener("click", async () => {
+    const html = STYLES[btn.dataset.copyHtml](details());
+    try {
+      await navigator.clipboard.writeText(html);
+      say(btn, "HTML code copied.");
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = html;
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      ta.remove();
+      say(btn, ok ? "HTML code copied." : "Couldn't copy the HTML code.");
+    }
+  }));
+
+  // Bring back what was typed last time, then draw.
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE) || "{}");
+    for (const f of FIELDS) if (typeof saved[f] === "string") input(f).value = saved[f];
+  } catch (e) { /* nothing saved */ }
+  FIELDS.forEach((f) => input(f).addEventListener("input", render));
+  render();
+</script>
+</body>
+</html>

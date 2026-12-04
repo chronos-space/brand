@@ -99,8 +99,26 @@ or Inkscape to change the text. Install the two fonts first.
 | `github-banner-1280x400` | 1280 × 400 | The GitHub organisation page |
 | `github-social-preview-1280x640` | 1280 × 640 | A repo's preview picture (the repo's Settings > Social preview) |
 
-Coming once the name and logo are settled: slides, a letterhead and an email
-signature.
+### Email signature
+
+Open [`templates/email-signature.html`](templates/email-signature.html) in a
+browser (download it, or open your clone's copy), type in your name, role and
+contacts, and copy the signature into your mail app. The page has the steps
+for Gmail, Outlook, Apple Mail and Thunderbird. Nothing you type leaves your
+browser.
+
+| Style | Looks like | Good for |
+|---|---|---|
+| **Gear** | The red gear beside your name and a red rule; contacts on two lines | New emails: compact, with the logo |
+| **Wordmark** | The CHRONOS wordmark first, then your details with mono labels | When you want the logo up front; the tallest |
+| **Type only** | CHRONOS in spaced red letters, no pictures | Replies and forwards: nothing to load, the same in every app |
+
+A good pair is **Gear** for new emails and **Type only** for replies (Gmail
+and Outlook let you set one for each). The logos load from this repo's
+`logo/png/` on GitHub, so keep those files where they are: renaming or moving
+them breaks every signature already sent.
+
+Coming once the name and logo are settled: slides and a letterhead.
 
 ## Changing the kit
 
@@ -113,7 +131,9 @@ python3 scripts/build.py
 - **Sources:** the two red SVGs in `logo/svg/`, `colours/colours.json`, the
   fonts, and the template designs in `scripts/build.py`.
 - **Generated** (don't edit by hand): the other SVGs and every PNG,
-  `colours/colours.css`, and `templates/`.
+  `colours/colours.css`, and the images in `templates/`.
+- **Written by hand:** `templates/email-signature.html` (the three signature
+  styles are in its script).
 - **Needs:** `rsvg-convert` (`sudo apt install librsvg2-bin`, or
   `brew install librsvg`) and Python 3 with `pip install pillow fonttools brotli`.
   `scripts/trace.py` traced the logos from `source/` (it also needs
