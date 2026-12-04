@@ -54,7 +54,7 @@ logo/svg/      the logos; the two *-red.svg files are the sources
 logo/png/      generated PNGs; logo/icons/: generated avatars and icons
 colours/       colours.json (source) and colours.css (generated)
 fonts/         the web fonts and their licences
-templates/     generated, ready-to-use social and banner templates
+templates/     generated social and banner templates; email-signature.html (by hand)
 scripts/       build.py (builds everything), trace.py (traced the logos)
 source/        the original raster the logos were traced from
 ```
