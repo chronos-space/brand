@@ -102,16 +102,18 @@ or Inkscape to change the text. Install the two fonts first.
 |---|---|---|
 | `link-preview-1200x630` | 1200 × 630 | The picture shown when a link is shared (WhatsApp, LinkedIn, Slack) |
 | `social-post-1080x1080` | 1080 × 1080 | Instagram, LinkedIn and X posts |
-| `linkedin-page-cover-1512x256` | 1512 × 256 | The Chronos LinkedIn company page's cover (LinkedIn also asks for 1128 × 191: the same shape) |
+| `linkedin-page-cover-1584x268` | 1584 × 268 | The Chronos LinkedIn company page's cover: LinkedIn's exact shape (as 1128 × 191) at the largest size it keeps, so its cropper changes nothing |
 | `linkedin-banner-1584x396` | 1584 × 396 | A team member's personal LinkedIn profile banner |
-| `x-header-1500x500` | 1500 × 500 | The X (Twitter) header; X may crop 60 px top and bottom |
+| `x-header-1500x500` | 1500 × 500 | The X (Twitter) header: large two-line text right of the round profile picture; X shows it about 600 px wide and may crop 60 px top and bottom |
 | `facebook-cover-1702x630` | 1702 × 630 | The Facebook page cover (twice 851 × 315; phones crop the sides) |
 | `youtube-banner-2560x1440` | 2560 × 1440 | The YouTube channel banner; the text stays in the middle 1546 × 423 that every device shows |
 | `github-banner-1280x400` | 1280 × 400 | The GitHub organisation page |
 | `github-social-preview-1280x640` | 1280 × 640 | A repo's preview picture (the repo's Settings > Social preview) |
 
 On every profile the profile picture covers part of the banner (usually the
-bottom-left corner): the banners keep that corner empty. Upload the PNG; for
+bottom-left corner): the banners keep that corner empty. The LinkedIn and X
+covers have no grid and larger text, because both platforms shrink them a
+lot (to about 790 and 600 px wide) and fine lines blur when shrunk. Upload the PNG; for
 Instagram, use the avatar and the square post.
 
 ### Email signature

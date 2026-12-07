@@ -135,7 +135,9 @@ def icons(env):
     night, paper = C["lab-night"], C["lab-paper"]
     # Profile pictures (GitHub, LinkedIn, WhatsApp...): square, they crop to a circle.
     for name, background in [("dark", night), ("light", paper)]:
-        svg = icon_svg(background, padding=0.2)
+        # A bigger gear than before (0.15 padding, was 0.2): platforms show
+        # profile pictures as small as 32 px, where a smaller gear blurs.
+        svg = icon_svg(background, padding=0.15)
         write(icons_dir / f"avatar-{name}.svg", svg)
         save_png(render(svg, env, width=1024), icons_dir / f"avatar-{name}-1024.png")
     # Browser and phone icons. The favicon is the gear on a light tile, as on
@@ -207,11 +209,15 @@ def headline(x, y, size, lines):
     return "".join(out)
 
 
-def page(w, h, body, title):
+def page(w, h, body, title, with_grid=True):
+    """A template. Covers that platforms shrink a lot (LinkedIn, X) go
+    without the grid: its 1 px lines turn to shimmer and blur when scaled
+    down, which makes the whole picture look low-resolution."""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
         f"<title>{title}</title>"
-        f'<rect width="{w}" height="{h}" fill="{C["lab-night"]}"/>{grid(w, h, 60)}{body}</svg>\n'
+        f'<rect width="{w}" height="{h}" fill="{C["lab-night"]}"/>'
+        f'{grid(w, h, 60) if with_grid else ""}{body}</svg>\n'
     )
 
 
@@ -269,20 +275,27 @@ TEMPLATES = {
         + footer(80, 590, 18, 1280),
         "Chronos social preview",
     ),
-    # LinkedIn company page cover. LinkedIn's guides give 1128 x 191 or
-    # 1512 x 256, the same shape: this fits both. The page's logo covers the
-    # bottom-left corner. (linkedin-banner-1584x396 is for personal profiles.)
-    "linkedin-page-cover-1512x256": lambda: page(
-        1512, 256,
-        label(430, 104, 16) + headline(424, 192, 72, ONE_LINE),
+    # LinkedIn company page cover, at the largest size LinkedIn keeps
+    # (1584 wide) and exactly its shape (5.9 : 1, as 1128 x 191), so its
+    # cropper changes nothing. Shown about 790 px wide on a desktop, with the
+    # page's logo over the bottom-left quarter: the text sits to the right of
+    # it, large, with no grid. (linkedin-banner-1584x396 is for personal
+    # profiles.)
+    "linkedin-page-cover-1584x268": lambda: page(
+        1584, 268,
+        label(440, 96, 24) + headline(432, 206, 104, ONE_LINE),
         "Chronos LinkedIn page cover",
+        with_grid=False,
     ),
-    # X (Twitter) header. The profile picture covers the bottom-left corner,
-    # and X may crop 60 px off the top and bottom.
+    # X (Twitter) header, at X's size. X shows it about 600 px wide (2.5
+    # times smaller), with the round profile picture over the bottom-left,
+    # and may crop 60 px off the top and bottom: large text on two lines, to
+    # the right of the picture, no grid.
     "x-header-1500x500": lambda: page(
         1500, 500,
-        label(470, 220, 18) + headline(464, 320, 84, ONE_LINE),
+        label(468, 168, 30) + headline(460, 300, 128, [BUILD, WHAT_STAYS]),
         "Chronos X header",
+        with_grid=False,
     ),
     # Facebook page cover, at twice 851 x 315. Phones crop the sides, so
     # everything sits in the middle.
