@@ -11,18 +11,25 @@ we publish matches.
 These are for the team to settle. Until then, the kit uses what the website
 uses.
 
-1. **The official name.** The website says "Chronos", "CHRONOS LAB" and
-   "Chronos lab"; GitHub says "Chronos Space". Pick one and use it everywhere.
-2. **One logo.** This kit uses the red CHRONOS wordmark with the gear "O" (the
+1. **One logo.** This kit uses the red CHRONOS wordmark with the gear "O" (the
    website's). The amber hourglass on the GitHub organisation was generated
    and isn't the brand; it's being replaced with the gear.
-3. **The logo red.** The designer's gear file is `#b12129`; the wordmark on the
+2. **The logo red.** The designer's gear file is `#b12129`; the wordmark on the
    website is a slightly darker `#a40f16`; the website's accent red is
    `#9c3231`. The kit uses `#b12129` for the logo. Confirm it, or send the
    designer's exact value.
-4. **The original vector files.** The SVGs here were traced from the website's
+3. **The original vector files.** The SVGs here were traced from the website's
    2170 px PNG (`source/`), as close as a trace gets (98% overlap). If the
    designer has the original SVG, PDF or AI file, it should replace them.
+
+## The name
+
+**Chronos**, written that way everywhere: on the website, on every profile
+and in every document (decided 2026-12-07). The logo sets it in capitals;
+text doesn't. "Chronos Lab" is only an alternate name that search engines
+read on the website. Profiles and listings use the same name and the same
+description, word for word, which helps search engines and AI assistants
+recognise Chronos.
 
 ## The logo
 
@@ -40,9 +47,9 @@ app accepts it: it stays sharp at any size.
 
 | File | For |
 |---|---|
-| `avatar-dark-1024.png` (and `.svg`) | GitHub, LinkedIn, WhatsApp, Instagram profile pictures |
+| `avatar-dark-1024.png` (and `.svg`) | Profile pictures: LinkedIn, X, Instagram, Facebook, YouTube, WhatsApp, GitHub |
 | `avatar-light-1024.png` (and `.svg`) | The same, where a light picture fits better |
-| `favicon.svg`, `favicon.ico` | Browser tabs |
+| `favicon.svg`, `favicon.ico` | Browser tabs: the gear on a light tile, as on the website, so it reads in light and dark tabs |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Phone home screens |
 
 **Dos and don'ts**
@@ -95,9 +102,17 @@ or Inkscape to change the text. Install the two fonts first.
 |---|---|---|
 | `link-preview-1200x630` | 1200 × 630 | The picture shown when a link is shared (WhatsApp, LinkedIn, Slack) |
 | `social-post-1080x1080` | 1080 × 1080 | Instagram, LinkedIn and X posts |
-| `linkedin-banner-1584x396` | 1584 × 396 | The LinkedIn page banner |
+| `linkedin-page-cover-1512x256` | 1512 × 256 | The Chronos LinkedIn company page's cover (LinkedIn also asks for 1128 × 191: the same shape) |
+| `linkedin-banner-1584x396` | 1584 × 396 | A team member's personal LinkedIn profile banner |
+| `x-header-1500x500` | 1500 × 500 | The X (Twitter) header; X may crop 60 px top and bottom |
+| `facebook-cover-1702x630` | 1702 × 630 | The Facebook page cover (twice 851 × 315; phones crop the sides) |
+| `youtube-banner-2560x1440` | 2560 × 1440 | The YouTube channel banner; the text stays in the middle 1546 × 423 that every device shows |
 | `github-banner-1280x400` | 1280 × 400 | The GitHub organisation page |
 | `github-social-preview-1280x640` | 1280 × 640 | A repo's preview picture (the repo's Settings > Social preview) |
+
+On every profile the profile picture covers part of the banner (usually the
+bottom-left corner): the banners keep that corner empty. Upload the PNG; for
+Instagram, use the avatar and the square post.
 
 ### Email signature
 
