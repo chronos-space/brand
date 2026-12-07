@@ -138,8 +138,10 @@ def icons(env):
         svg = icon_svg(background, padding=0.2)
         write(icons_dir / f"avatar-{name}.svg", svg)
         save_png(render(svg, env, width=1024), icons_dir / f"avatar-{name}-1024.png")
-    # Browser and phone icons.
-    favicon = icon_svg(None, size=64, padding=0.04)
+    # Browser and phone icons. The favicon is the gear on a light tile, as on
+    # the website (approved by the owners, 2026-12-07): it reads in light and
+    # dark browser tabs alike.
+    favicon = icon_svg(paper, size=64, padding=0.05, radius=0.22)
     write(icons_dir / "favicon.svg", favicon)
     ico = render(favicon, env, width=256)
     ico.save(icons_dir / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
@@ -266,6 +268,36 @@ TEMPLATES = {
         + headline(72, 380, 120, [BUILD, WHAT_STAYS])
         + footer(80, 590, 18, 1280),
         "Chronos social preview",
+    ),
+    # LinkedIn company page cover. LinkedIn's guides give 1128 x 191 or
+    # 1512 x 256, the same shape: this fits both. The page's logo covers the
+    # bottom-left corner. (linkedin-banner-1584x396 is for personal profiles.)
+    "linkedin-page-cover-1512x256": lambda: page(
+        1512, 256,
+        label(430, 104, 16) + headline(424, 192, 72, ONE_LINE),
+        "Chronos LinkedIn page cover",
+    ),
+    # X (Twitter) header. The profile picture covers the bottom-left corner,
+    # and X may crop 60 px off the top and bottom.
+    "x-header-1500x500": lambda: page(
+        1500, 500,
+        label(470, 220, 18) + headline(464, 320, 84, ONE_LINE),
+        "Chronos X header",
+    ),
+    # Facebook page cover, at twice 851 x 315. Phones crop the sides, so
+    # everything sits in the middle.
+    "facebook-cover-1702x630": lambda: page(
+        1702, 630,
+        label(476, 200, 22) + headline(468, 330, 124, [BUILD, WHAT_STAYS]),
+        "Chronos Facebook cover",
+    ),
+    # YouTube channel banner. Only the middle 1546 x 423 shows on every
+    # device; TVs show it all, where the large faint gear appears.
+    "youtube-banner-2560x1440": lambda: page(
+        2560, 1440,
+        mark(2300, 720, 980, opacity=0.14)
+        + label(560, 650, 28) + headline(550, 820, 140, ONE_LINE),
+        "Chronos YouTube banner",
     ),
 }
 
