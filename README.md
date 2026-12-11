@@ -139,12 +139,22 @@ for anything new.
 In [`templates/`](templates): the PNG is ready to post; open the SVG in Figma
 or Inkscape to change the text. Install Bricolage Grotesque and Figtree first.
 
-They take the website's look: Night's background, the white wordmark as on
-its navbar, the label "Lebanese engineering lab and startup incubator" and
-the homepage's headline, "Build it here", white on a red box. The words are
-the website's own.
+They take the website's look: the label "Lebanese engineering lab and
+startup incubator" and the homepage's headline, "Build it here", white on a
+red box. The words are the website's own. Each comes in the website's two
+looks:
 
-| Template | Size | For |
+- **Dark** (`name.png`): Night's background and the white wordmark, as on
+  the website's navbar. The default: it stands out on the white pages of
+  LinkedIn, X, Facebook, YouTube and GitHub, and matches the homepage's film.
+- **Light** (`name-light.png`): Day's background and the red wordmark. For
+  dark-mode apps, where the dark version would merge with the page; for
+  printed or light documents and slides; or to pair with a light post.
+
+Pick one look per profile and keep the banner, posts and link previews in
+it.
+
+| Template (`.png`, `-light.png`) | Size | For |
 |---|---|---|
 | `link-preview-1200x630` | 1200 × 630 | The picture shown when a link is shared (WhatsApp, LinkedIn, Slack) |
 | `social-post-1080x1080` | 1080 × 1080 | Instagram, LinkedIn and X posts |
@@ -214,9 +224,9 @@ neither should drift from the other:
   gets a pull request here too, and the other way round. The website's
   `AGENTS.md` says the same.
 - **`scripts/check_website.py` checks it.** It reads the website's
-  development branch on GitHub and fails if it uses a colour that isn't in
-  `colours/colours.json` (or one of them with some transparency), or if its
-  logos or fonts differ from the files here:
+  development branch on GitHub and fails if it uses a colour, in either
+  look, that isn't in `colours/colours.json` (or one of them with some
+  transparency), or if its logos or fonts differ from the files here:
 
   ```bash
   python3 scripts/check_website.py               # the website's development branch

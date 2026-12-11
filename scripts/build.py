@@ -11,7 +11,7 @@ Sources (edit these):
 Generated (don't edit by hand; they're overwritten):
   logo/svg/*-white.svg, *-black.svg; logo/png/; logo/icons/
   colours/colours.css
-  templates/*.svg, templates/*.png
+  templates/*.svg, templates/*.png (each in a dark and a light look)
 
 Needs: rsvg-convert (librsvg), and Python 3 with Pillow, fontTools and brotli.
 """
@@ -185,31 +185,40 @@ def colours_css():
 
 
 # --- Templates -------------------------------------------------------------
-# The website's look (the redesign): Night's background, the white wordmark
-# as on the navbar, a label in Figtree capitals after a Chronos Red square,
-# and the homepage's headline, "Build it here", in Bricolage Grotesque, white
-# on a red box. The words are the website's own (src/data/identity.js and the
+# The website's look (the redesign), in each of its two looks: a label in
+# Figtree capitals after a Chronos Red square, and the homepage's headline,
+# "Build it here", in Bricolage Grotesque, white on a red box (the website's
+# red ground, #9c3231, in both looks). Dark: Night's background and the white
+# wordmark, as on the navbar. Light: Day's background and the red wordmark
+# (6.0:1 there). The words are the website's own (src/data/identity.js and the
 # homepage): templates don't invent taglines.
 
-NIGHT = C["night-background"]
-TEXT = C["night-text"]
-MUTED = C["night-muted"]
-BOX = C["night-red-deep"]  # the website's red grounds (.boxed)
+LOOKS = {
+    # name suffix: colours
+    "": dict(ground=C["night-background"], text=C["night-text"], muted=C["night-muted"],
+             rule=C["night-border"], logo="#ffffff", box=C["night-red-deep"], gear=0.9, faint=0.14),
+    "-light": dict(ground=C["day-background"], text=C["day-text"], muted=C["day-muted"],
+                   rule=C["day-border"], logo=RED, box=C["day-red-text"], gear=1.0, faint=0.08),
+}
+LOOK = LOOKS[""]  # the look being drawn; templates() sets it
 LABEL = "LEBANESE ENGINEERING LAB AND STARTUP INCUBATOR"
 PURPOSE = "Accumulating time and effort into a productive society."
 DOMAIN = "chronosleb.com"
 HEADLINE = "Build it here"
 
 
-def wordmark(x, y, width, colour="#ffffff"):
+def wordmark(x, y, width):
     _, w, h, d = logo_parts("wordmark")
     s = width / w
-    return f'<path transform="translate({x} {y}) scale({s:.5f})" fill="{colour}" fill-rule="evenodd" d="{d}"/>'
+    return f'<path transform="translate({x} {y}) scale({s:.5f})" fill="{LOOK["logo"]}" fill-rule="evenodd" d="{d}"/>'
 
 
-def mark(cx, cy, height, opacity=1.0, colour=RED):
+def mark(cx, cy, height, colour=RED, faint=False):
+    """The gear beside a headline (a touch softer on Night), or with
+    faint=True a large, faint background shape."""
     _, w, h, d = logo_parts("mark")
     s = height / h
+    opacity = LOOK["faint"] if faint else LOOK["gear"]
     return (
         f'<path transform="translate({cx - w * s / 2:.1f} {cy - height / 2:.1f}) scale({s:.5f})" '
         f'fill="{colour}" fill-opacity="{opacity}" fill-rule="evenodd" d="{d}"/>'
@@ -221,7 +230,7 @@ def label(x, y, size, text=LABEL):
     return (
         f'<rect x="{x}" y="{y - size * 0.72:.1f}" width="{size * 0.62:.1f}" height="{size * 0.62:.1f}" fill="{RED}"/>'
         f'<text x="{x + size * 1.25:.1f}" y="{y}" font-family="Figtree" font-weight="800" font-size="{size}" '
-        f'letter-spacing="{size * 0.12:.2f}" fill="{MUTED}">{text}</text>'
+        f'letter-spacing="{size * 0.12:.2f}" fill="{LOOK["muted"]}">{text}</text>'
     )
 
 
@@ -240,7 +249,7 @@ def headline(x, y, size, lines=(HEADLINE,)):
         width = text_width(line, "Bricolage Grotesque", 800, size, spacing) - spacing + 2 * pad_x
         baseline = top + pad_top + size * 0.80
         out.append(
-            f'<rect x="{x}" y="{top:.1f}" width="{width:.1f}" height="{line_h:.1f}" fill="{BOX}"/>'
+            f'<rect x="{x}" y="{top:.1f}" width="{width:.1f}" height="{line_h:.1f}" fill="{LOOK["box"]}"/>'
             f'<text x="{x + pad_x:.1f}" y="{baseline:.1f}" font-family="Bricolage Grotesque" font-weight="800" '
             f'font-size="{size}" letter-spacing="{spacing:.2f}" fill="#ffffff" xml:space="preserve">{line}</text>'
         )
@@ -251,17 +260,17 @@ def page(w, h, body, title):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
         f"<title>{title}</title>"
-        f'<rect width="{w}" height="{h}" fill="{NIGHT}"/>{body}</svg>\n'
+        f'<rect width="{w}" height="{h}" fill="{LOOK["ground"]}"/>{body}</svg>\n'
     )
 
 
 def footer(x, y, size, w):
     """A rule, the address on the left and the purpose on the right; y is the baseline."""
     return (
-        f'<path d="M{x} {y - size * 2.1:.0f}H{w - x}" stroke="{C["night-border"]}" stroke-width="2"/>'
-        f'<text x="{x}" y="{y}" font-family="Figtree" font-weight="700" font-size="{size}" fill="{TEXT}">{DOMAIN}</text>'
+        f'<path d="M{x} {y - size * 2.1:.0f}H{w - x}" stroke="{LOOK["rule"]}" stroke-width="2"/>'
+        f'<text x="{x}" y="{y}" font-family="Figtree" font-weight="700" font-size="{size}" fill="{LOOK["text"]}">{DOMAIN}</text>'
         f'<text x="{w - x}" y="{y}" text-anchor="end" font-family="Figtree" font-weight="500" font-size="{size}" '
-        f'fill="{MUTED}">{PURPOSE}</text>'
+        f'fill="{LOOK["muted"]}">{PURPOSE}</text>'
     )
 
 
@@ -269,7 +278,7 @@ TEMPLATES = {
     # Link previews (Open Graph): websites, WhatsApp, LinkedIn, Slack.
     "link-preview-1200x630": lambda: page(
         1200, 630,
-        mark(1010, 250, 300, opacity=0.9) + wordmark(72, 64, 220) + label(72, 236, 18)
+        mark(1010, 250, 300) + wordmark(72, 64, 220) + label(72, 236, 18)
         + headline(72, 300, 118)
         + footer(72, 572, 20, 1200),
         "Chronos link preview",
@@ -277,7 +286,7 @@ TEMPLATES = {
     # Square posts: Instagram, LinkedIn, X.
     "social-post-1080x1080": lambda: page(
         1080, 1080,
-        mark(1010, 690, 520, opacity=0.14) + wordmark(80, 80, 280) + label(80, 420, 24)
+        mark(1010, 690, 520, faint=True) + wordmark(80, 80, 280) + label(80, 420, 24)
         + headline(80, 460, 150)
         + footer(80, 1000, 22, 1080),
         "Chronos social post",
@@ -294,13 +303,13 @@ TEMPLATES = {
     # phone), so its text is large.
     "github-banner-1280x400": lambda: page(
         1280, 400,
-        mark(1100, 200, 250, opacity=0.9) + wordmark(72, 56, 380) + label(72, 214, 22)
+        mark(1100, 200, 250) + wordmark(72, 56, 380) + label(72, 214, 22)
         + headline(72, 248, 100),
         "Chronos on GitHub",
     ),
     "github-social-preview-1280x640": lambda: page(
         1280, 640,
-        mark(1060, 260, 330, opacity=0.9) + wordmark(80, 72, 300) + label(80, 250, 20)
+        mark(1060, 260, 330) + wordmark(80, 72, 300) + label(80, 250, 20)
         + headline(80, 300, 128)
         + footer(80, 590, 20, 1280),
         "Chronos social preview",
@@ -335,7 +344,7 @@ TEMPLATES = {
     # device; TVs show it all, where the large faint gear appears.
     "youtube-banner-2560x1440": lambda: page(
         2560, 1440,
-        mark(2280, 720, 980, opacity=0.14)
+        mark(2280, 720, 980, faint=True)
         + label(560, 616, 30) + headline(560, 660, 150),
         "Chronos YouTube banner",
     ),
@@ -343,10 +352,17 @@ TEMPLATES = {
 
 
 def templates(env):
-    for name, make in TEMPLATES.items():
-        svg = make()
-        write(ROOT / "templates" / f"{name}.svg", svg)
-        save_png(render(svg, env), ROOT / "templates" / f"{name}.png")
+    """Each template in both looks: name.svg/png (dark), name-light.svg/png."""
+    global LOOK
+    for suffix, look in LOOKS.items():
+        LOOK = look
+        for name, make in TEMPLATES.items():
+            svg = make()
+            if suffix:
+                svg = svg.replace("</title>", " (light)</title>", 1)
+            write(ROOT / "templates" / f"{name}{suffix}.svg", svg)
+            save_png(render(svg, env), ROOT / "templates" / f"{name}{suffix}.png")
+    LOOK = LOOKS[""]
 
 
 def main():
