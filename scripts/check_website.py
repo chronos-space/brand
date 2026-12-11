@@ -9,8 +9,8 @@ It checks three things, and exits with 1 if any differs:
 1. Colours: every colour the website's stylesheets set (the redesign's
    tokens and rules, and the rover story's mapping) is one of the colours in
    colours/colours.json, or one of them with some transparency.
-2. Logos: the website's brand marks (src/assets/brand/) are the same files
-   as logo/svg/ here.
+2. Logos: every brand mark the website has (each SVG in src/assets/brand/)
+   is in logo/svg/ here, the same file.
 3. Fonts: every font the website's stylesheets load is in fonts/ here, the
    same file.
 
@@ -20,6 +20,7 @@ When it fails, change whichever side is wrong: the website, or this kit
 
 import argparse
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -31,27 +32,33 @@ REPO = "chronos-space/chronos-website"
 # The website's files that set colours and load fonts, and where its logos are.
 STYLESHEETS = ["src/styles/redesign/redesign.css", "src/styles/redesign/rover.css"]
 FONT_RULES = ["src/styles/redesign/fonts.css", "src/styles/fonts.css"]
-LOGOS = {
-    "src/assets/brand/chronos-mark-red.svg": "logo/svg/chronos-mark-red.svg",
-    "src/assets/brand/chronos-mark-white.svg": "logo/svg/chronos-mark-white.svg",
-    "src/assets/brand/chronos-wordmark-white.svg": "logo/svg/chronos-wordmark-white.svg",
-}
+LOGOS = "src/assets/brand"
 NAMED = {"white": "#ffffff", "black": "#000000"}
 # Properties where black only darkens or masks what's under it.
 SHADE = re.compile(r"shadow|mask|filter")
 
 
 def reader(args):
+    """A function that reads one of the website's files, and one that lists a folder's files."""
     if args.website:
         base = Path(args.website)
-        return lambda path: (base / path).read_bytes()
+        return (lambda path: (base / path).read_bytes()), (lambda path: sorted(p.name for p in (base / path).iterdir()))
 
-    def fetch(path):
-        url = f"https://raw.githubusercontent.com/{REPO}/{args.ref}/{path}"
-        with urllib.request.urlopen(url, timeout=30) as response:
+    def get(url):
+        request = urllib.request.Request(url)
+        if os.environ.get("GITHUB_TOKEN") and url.startswith("https://api.github.com/"):
+            request.add_header("Authorization", f"Bearer {os.environ['GITHUB_TOKEN']}")
+        with urllib.request.urlopen(request, timeout=30) as response:
             return response.read()
 
-    return fetch
+    def fetch(path):
+        return get(f"https://raw.githubusercontent.com/{REPO}/{args.ref}/{path}")
+
+    def listing(path):
+        entries = json.loads(get(f"https://api.github.com/repos/{REPO}/contents/{path}?ref={args.ref}"))
+        return sorted(e["name"] for e in entries if e["type"] == "file")
+
+    return fetch, listing
 
 
 def six(hex_colour):
@@ -97,7 +104,7 @@ def main():
     parser.add_argument("--ref", default="development", help="the website's branch or tag on GitHub (default: development)")
     parser.add_argument("--website", help="a local checkout of the website, read as it is on disk")
     args = parser.parse_args()
-    read = reader(args)
+    read, listing = reader(args)
     where = args.website or f"{REPO}@{args.ref}"
 
     palette = {v["hex"].lower(): k for k, v in json.loads((ROOT / "colours" / "colours.json").read_text())["colours"].items()}
@@ -109,10 +116,15 @@ def main():
             if colour not in palette:
                 problems.append(f"colour  {sheet}:{line}  {written} is not in colours/colours.json")
 
-    # 2. Logos
-    for site_path, kit_path in LOGOS.items():
-        if read(site_path) != (ROOT / kit_path).read_bytes():
-            problems.append(f"logo    {site_path} differs from {kit_path}")
+    # 2. Logos: every SVG in the website's brand folder, under the same name here.
+    for name in listing(LOGOS):
+        if not name.endswith(".svg"):
+            continue
+        kit_logo = ROOT / "logo" / "svg" / name
+        if not kit_logo.exists():
+            problems.append(f"logo    {LOGOS}/{name} isn't in logo/svg/")
+        elif read(f"{LOGOS}/{name}") != kit_logo.read_bytes():
+            problems.append(f"logo    {LOGOS}/{name} differs from logo/svg/{name}")
 
     # 3. Fonts
     for rules in FONT_RULES:

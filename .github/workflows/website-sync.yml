@@ -39,3 +39,5 @@ jobs:
           persist-credentials: false
       - name: Compare with the website's development branch
         run: python3 scripts/check_website.py --ref development
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # lists the website's logo folder without the anonymous rate limit
