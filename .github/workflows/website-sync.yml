@@ -1,0 +1,41 @@
+# Check the website still uses this kit's colours, logos and fonts
+# (scripts/check_website.py), on each pull request that touches them and every
+# Monday, so a change on one side that wasn't made on the other shows up.
+name: website-sync
+
+on:
+  pull_request:
+    paths:
+      - colours/**
+      - fonts/**
+      - logo/svg/**
+      - scripts/check_website.py
+      - .github/workflows/website-sync.yml
+  push:
+    branches: [main]
+    paths:
+      - colours/**
+      - fonts/**
+      - logo/svg/**
+      - scripts/check_website.py
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-sync-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare with the website's development branch
+        run: python3 scripts/check_website.py --ref development

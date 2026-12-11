@@ -15,8 +15,8 @@
 -->
 <style>
   :root {
-    --night: #08151e; --ink: #142b38; --text: #243b49; --muted: #5d6d76;
-    --red: #9c3231; --line: #d6e0e4; --page: #eef2f3; --ok: #2f7a4b;
+    --night: #0b161d; --ink: #243b49; --text: #243b49; --muted: #56646d;
+    --red: #9c3231; --line: #c4d1d7; --page: #eef3f5; --ok: #1f7a55;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--page); color: var(--ink);
@@ -36,7 +36,7 @@
   label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
   label small { font-weight: 400; color: var(--muted); }
   input { width: 100%; font: 15px/1.3 system-ui, sans-serif; padding: 9px 11px;
-    border: 1px solid #b8c4ca; border-radius: 8px; color: var(--ink); background: #fff; }
+    border: 1px solid #c4d1d7; border-radius: 8px; color: var(--ink); background: #fff; }
   input:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); }
   .hint { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
 
@@ -49,7 +49,7 @@
   @media (max-width: 860px) { .panes { grid-template-columns: 1fr; } }
   .pane { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
   .pane-label { font: 600 11px/1 system-ui, sans-serif; letter-spacing: .06em;
-    text-transform: uppercase; padding: 8px 12px; background: #f7f9fa; color: var(--muted);
+    text-transform: uppercase; padding: 8px 12px; background: #eef3f5; color: var(--muted);
     border-bottom: 1px solid var(--line); }
   .pane-body { padding: 18px; overflow-x: auto; background: #fff; }
   .pane.dark { border-color: #3c4043; }
@@ -64,7 +64,7 @@
   button { font: 600 13px/1 system-ui, sans-serif; padding: 10px 14px; border-radius: 8px;
     cursor: pointer; border: 1px solid var(--red); }
   .primary { background: var(--red); color: #fff; }
-  .primary:hover { background: #86292a; }
+  .primary:hover { background: #7a2726; }
   .secondary { background: #fff; color: var(--red); }
   .secondary:hover { background: #fbf3f3; }
   .status { font-size: 13px; color: var(--ok); }
@@ -74,7 +74,7 @@
   .setup h3 { margin: 18px 0 6px; font-size: 15px; }
   .setup ol { margin: 0; padding-left: 20px; }
   .setup li { margin: 4px 0; }
-  code { font: 13px ui-monospace, Menlo, monospace; background: #f7f9fa;
+  code { font: 13px ui-monospace, Menlo, monospace; background: #eef3f5;
     border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; }
 </style>
 </head>
@@ -112,7 +112,7 @@
 
   <section class="card" aria-labelledby="s-wordmark">
     <div class="head"><h2 id="s-wordmark">Wordmark</h2><span class="tag">closest to the website</span></div>
-    <p class="why">The CHRONOS wordmark first, then a short red rule, your name and role, and your contacts with the lab's monospace labels. The tallest of the three.</p>
+    <p class="why">The CHRONOS wordmark first, then a short red rule, your name and role, and your contacts with spaced capital labels. The tallest of the three.</p>
     <div class="panes">
       <div class="pane"><div class="pane-label">Light mail</div><div class="pane-body"><p class="greeting">Best regards,</p><div class="sig" data-style="wordmark"></div></div></div>
       <div class="pane dark" aria-hidden="true"><div class="pane-label">Dark mode (approximate)</div><div class="pane-body"><p class="greeting">Best regards,</p><div class="sig" data-style="wordmark"></div></div></div>
@@ -158,7 +158,7 @@
       <li><b>Apple Mail:</b> Settings → Signatures → <b>+</b>, then paste. Untick <b>Always match my default message font</b>.</li>
       <li><b>Thunderbird:</b> Account Settings → tick <b>Use HTML</b>, then paste what <b>Copy HTML code</b> copied.</li>
     </ol>
-    <p class="hint">Mail apps don't load web fonts, so most readers see Arial instead of Space Grotesk; the styles are designed for that. Send yourself a test email to check it before you use it.</p>
+    <p class="hint">Mail apps don't load web fonts, so most readers see Arial instead of Figtree; the styles are designed for that. Send yourself a test email to check it before you use it.</p>
   </section>
 </main>
 
@@ -166,10 +166,13 @@
   // The logos, from this repo on GitHub. Mail apps need full addresses.
   const ASSETS = "https://raw.githubusercontent.com/chronos-space/brand/main/logo/png/";
   const ORG = "https://github.com/chronos-space";
-  const C = { ink: "#142b38", text: "#243b49", muted: "#5d6d76", red: "#9c3231",
-    faint: "#71787d", rule: "#d6e0e4", divider: "#b8c4ca" };
-  const SANS = "font-family:'Space Grotesk',Arial,Helvetica,sans-serif;";
-  const MONO = "font-family:'DM Mono','Courier New',monospace;";
+  // The team's Day palette (colours/colours.json): text, muted, red text,
+  // steel and border.
+  const C = { ink: "#243b49", text: "#243b49", muted: "#56646d", red: "#9c3231",
+    faint: "#71787d", rule: "#c4d1d7", divider: "#c4d1d7" };
+  const SANS = "font-family:Figtree,Arial,Helvetica,sans-serif;";
+  // Small labels: Figtree capitals, extra bold and spaced, as on the website.
+  const CAPS = "font-family:Figtree,Arial,Helvetica,sans-serif;font-weight:800;";
   const FIELDS = ["name", "role", "email", "phone", "web"];
   const OPTIONAL = ["phone", "web"];
   const STORE = "chronos-signature-details";
@@ -201,9 +204,9 @@
   const link = (c, color) =>
     `<a href="${esc(c.href)}" style="color:${color};text-decoration:none;white-space:nowrap;">${esc(c.text)}</a>`;
   const label = (text) =>
-    `<span style="${MONO}font-size:10px;font-weight:700;letter-spacing:1px;color:${C.red};">${text}</span>`;
+    `<span style="${CAPS}font-size:10px;font-weight:700;letter-spacing:1px;color:${C.red};">${text}</span>`;
   const tagline = (pad) =>
-    `<td style="${MONO}font-size:10px;line-height:14px;letter-spacing:1.4px;color:${C.faint};padding:${pad};">INDEPENDENT ENGINEERING LAB&nbsp;&middot;&nbsp;LEBANON&nbsp;&nbsp;&nbsp;<span style="color:${C.red};font-weight:700;white-space:nowrap;">BUILD&nbsp;WHAT&nbsp;STAYS.</span></td>`;
+    `<td style="${CAPS}font-size:10px;line-height:14px;letter-spacing:1.4px;color:${C.faint};padding:${pad};">LEBANESE ENGINEERING LAB AND STARTUP INCUBATOR&nbsp;&nbsp;&nbsp;<span style="color:${C.red};font-weight:800;white-space:nowrap;">BUILD&nbsp;IT&nbsp;HERE</span></td>`;
   const table = (body, extra = "") =>
     `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;${SANS}${extra}">${body}</table>`;
 
