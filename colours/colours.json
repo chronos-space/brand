@@ -1,20 +1,117 @@
 {
-  "about": "Chronos colours. The logo red comes from the designer's logo file; the rest are the website's (src/styles/laboratory.css for the dark pages, src/styles/design.css for the light rover story). scripts/build.py makes colours.css from this file.",
+  "about": "The Chronos palette: the team's Night and Day palettes (agreed 2026-12-10, from the printed 'Explore your future' posters), as the website uses them since chronos-space/chronos-website#107 (the tokens at the top of src/styles/redesign/redesign.css; docs/architecture.md). scripts/build.py makes colours.css from this file, and scripts/check_website.py checks the website still uses only these colours.",
   "colours": {
-    "logo-red": { "hex": "#b12129", "use": "The logo only" },
-    "lab-red": { "hex": "#9c3231", "use": "Accent: buttons, highlights, the red word in a headline" },
-    "lab-blue": { "hex": "#3c82a2", "use": "Second accent: links, diagrams" },
-    "lab-night": { "hex": "#08151e", "use": "Main background (dark)" },
-    "lab-surface": { "hex": "#0d202c", "use": "Cards and panels on the dark background" },
-    "lab-midnight": { "hex": "#243b49", "use": "Borders and raised elements on dark" },
-    "lab-paper": { "hex": "#e3ecef", "use": "Text on dark; light background" },
-    "lab-muted": { "hex": "#98b0bd", "use": "Secondary text and labels on dark" },
-    "lab-rule": { "hex": "#83a9bc28", "use": "Hairlines and grids on dark (16% opacity)" },
-    "light-paper": { "hex": "#f3f2ed", "use": "Light background (rover story)" },
-    "light-cream": { "hex": "#eae9e2", "use": "Panels on the light background" },
-    "light-ink": { "hex": "#282d2e", "use": "Text on light" },
-    "light-gray": { "hex": "#747875", "use": "Secondary text on light" },
-    "light-line": { "hex": "#d4d5cd", "use": "Hairlines on light" },
-    "light-sage": { "hex": "#536861", "use": "Accent on light" }
+    "red": {
+      "hex": "#b12129",
+      "use": "Chronos Red: the logo and buttons, in both looks"
+    },
+    "steel": {
+      "hex": "#71787d",
+      "use": "Steel: 3D renders and icons (from the posters)"
+    },
+    "night-background": {
+      "hex": "#0b161d",
+      "use": "Night: the page; the navbar, the film and the footer in both looks"
+    },
+    "night-surface": {
+      "hex": "#132430",
+      "use": "Night: cards and panels (the red text needs it for contrast)"
+    },
+    "night-surface-2": {
+      "hex": "#243b49",
+      "use": "Night: raised elements"
+    },
+    "night-border": {
+      "hex": "#34505f",
+      "use": "Night: borders and rules"
+    },
+    "night-text": {
+      "hex": "#e3ecef",
+      "use": "Night: text (15.3:1 on the background)"
+    },
+    "night-muted": {
+      "hex": "#9db0ba",
+      "use": "Night: secondary text and labels (8.2:1)"
+    },
+    "night-red-text": {
+      "hex": "#ff6f6a",
+      "use": "Night: red words and links (6.7:1)"
+    },
+    "night-red-deep": {
+      "hex": "#9c3231",
+      "use": "Night: red grounds"
+    },
+    "night-secondary": {
+      "hex": "#3c82a2",
+      "use": "Night: the poster blue"
+    },
+    "night-accent": {
+      "hex": "#8fd0ea",
+      "use": "Night: accent"
+    },
+    "night-success": {
+      "hex": "#4fc79a",
+      "use": "Night: success"
+    },
+    "night-warning": {
+      "hex": "#f2b35b",
+      "use": "Night: warning"
+    },
+    "night-info": {
+      "hex": "#6db8dd",
+      "use": "Night: information"
+    },
+    "day-background": {
+      "hex": "#eef3f5",
+      "use": "Day: the page"
+    },
+    "day-surface": {
+      "hex": "#ffffff",
+      "use": "Day: cards and panels"
+    },
+    "day-surface-2": {
+      "hex": "#e3ecef",
+      "use": "Day: toned sections; the icon tile"
+    },
+    "day-border": {
+      "hex": "#c4d1d7",
+      "use": "Day: borders and rules"
+    },
+    "day-text": {
+      "hex": "#243b49",
+      "use": "Day: text (10.4:1 on the background)"
+    },
+    "day-muted": {
+      "hex": "#56646d",
+      "use": "Day: secondary text and labels (5.5:1)"
+    },
+    "day-red-text": {
+      "hex": "#9c3231",
+      "use": "Day: red words, links and red grounds (6.4:1)"
+    },
+    "day-red-deep": {
+      "hex": "#7a2726",
+      "use": "Day: a red ground under the pointer"
+    },
+    "day-secondary": {
+      "hex": "#3c82a2",
+      "use": "Day: the poster blue"
+    },
+    "day-accent": {
+      "hex": "#2b6f8f",
+      "use": "Day: accent"
+    },
+    "day-success": {
+      "hex": "#1f7a55",
+      "use": "Day: success"
+    },
+    "day-warning": {
+      "hex": "#8f5c00",
+      "use": "Day: warning"
+    },
+    "day-info": {
+      "hex": "#2b6f8f",
+      "use": "Day: information"
+    }
   }
 }

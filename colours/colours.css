@@ -1,18 +1,31 @@
 /* Generated from colours.json by scripts/build.py. Don't edit by hand. */
 :root {
-  --chronos-logo-red: #b12129; /* The logo only */
-  --chronos-lab-red: #9c3231; /* Accent: buttons, highlights, the red word in a headline */
-  --chronos-lab-blue: #3c82a2; /* Second accent: links, diagrams */
-  --chronos-lab-night: #08151e; /* Main background (dark) */
-  --chronos-lab-surface: #0d202c; /* Cards and panels on the dark background */
-  --chronos-lab-midnight: #243b49; /* Borders and raised elements on dark */
-  --chronos-lab-paper: #e3ecef; /* Text on dark; light background */
-  --chronos-lab-muted: #98b0bd; /* Secondary text and labels on dark */
-  --chronos-lab-rule: #83a9bc28; /* Hairlines and grids on dark (16% opacity) */
-  --chronos-light-paper: #f3f2ed; /* Light background (rover story) */
-  --chronos-light-cream: #eae9e2; /* Panels on the light background */
-  --chronos-light-ink: #282d2e; /* Text on light */
-  --chronos-light-gray: #747875; /* Secondary text on light */
-  --chronos-light-line: #d4d5cd; /* Hairlines on light */
-  --chronos-light-sage: #536861; /* Accent on light */
+  --chronos-red: #b12129; /* Chronos Red: the logo and buttons, in both looks */
+  --chronos-steel: #71787d; /* Steel: 3D renders and icons (from the posters) */
+  --chronos-night-background: #0b161d; /* Night: the page; the navbar, the film and the footer in both looks */
+  --chronos-night-surface: #132430; /* Night: cards and panels (the red text needs it for contrast) */
+  --chronos-night-surface-2: #243b49; /* Night: raised elements */
+  --chronos-night-border: #34505f; /* Night: borders and rules */
+  --chronos-night-text: #e3ecef; /* Night: text (15.3:1 on the background) */
+  --chronos-night-muted: #9db0ba; /* Night: secondary text and labels (8.2:1) */
+  --chronos-night-red-text: #ff6f6a; /* Night: red words and links (6.7:1) */
+  --chronos-night-red-deep: #9c3231; /* Night: red grounds */
+  --chronos-night-secondary: #3c82a2; /* Night: the poster blue */
+  --chronos-night-accent: #8fd0ea; /* Night: accent */
+  --chronos-night-success: #4fc79a; /* Night: success */
+  --chronos-night-warning: #f2b35b; /* Night: warning */
+  --chronos-night-info: #6db8dd; /* Night: information */
+  --chronos-day-background: #eef3f5; /* Day: the page */
+  --chronos-day-surface: #ffffff; /* Day: cards and panels */
+  --chronos-day-surface-2: #e3ecef; /* Day: toned sections; the icon tile */
+  --chronos-day-border: #c4d1d7; /* Day: borders and rules */
+  --chronos-day-text: #243b49; /* Day: text (10.4:1 on the background) */
+  --chronos-day-muted: #56646d; /* Day: secondary text and labels (5.5:1) */
+  --chronos-day-red-text: #9c3231; /* Day: red words, links and red grounds (6.4:1) */
+  --chronos-day-red-deep: #7a2726; /* Day: a red ground under the pointer */
+  --chronos-day-secondary: #3c82a2; /* Day: the poster blue */
+  --chronos-day-accent: #2b6f8f; /* Day: accent */
+  --chronos-day-success: #1f7a55; /* Day: success */
+  --chronos-day-warning: #8f5c00; /* Day: warning */
+  --chronos-day-info: #2b6f8f; /* Day: information */
 }
