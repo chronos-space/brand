@@ -3,7 +3,7 @@
 Instructions for AI coding agents (Claude Code, Codex, Cursor, Copilot,
 Gemini and others) and for the people working with them in this repo.
 
-<!-- chronos:org-rules:start (managed by chronos-space/.github: don't edit inside this block) -->
+<!-- chronos:org-rules:start (managed by chronosleb/.github: don't edit inside this block) -->
 ## Org rules (Chronos Space)
 
 Claude Code loads the full rules automatically when a session starts. Other
@@ -14,7 +14,7 @@ bash "${XDG_CONFIG_HOME:-$HOME/.config}/git/chronos-guardrails/agent/session-sta
 ```
 
 The rules are also online:
-https://github.com/chronos-space/.github/blob/main/guardrails/agent/RULES.md
+https://github.com/chronosleb/.github/blob/main/guardrails/agent/RULES.md
 
 The essentials:
 

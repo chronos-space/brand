@@ -238,8 +238,8 @@ neither should drift from the other:
   (`.github/workflows/website-sync.yml`). When it fails, fix whichever side is
   wrong.
 
-Changes go through a pull request, like every chronos-space repo: see the
-[contributing guide](https://github.com/chronos-space/.github/blob/main/CONTRIBUTING.md).
+Changes go through a pull request, like every chronosleb repo: see the
+[contributing guide](https://github.com/chronosleb/.github/blob/main/CONTRIBUTING.md).
 
 ## Licence
 

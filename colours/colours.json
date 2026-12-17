@@ -1,5 +1,5 @@
 {
-  "about": "The Chronos palette: the team's Night and Day palettes (agreed 2026-12-10, from the printed 'Explore your future' posters), as the website uses them since chronos-space/chronos-website#107 (the tokens at the top of src/styles/redesign/redesign.css; docs/architecture.md). scripts/build.py makes colours.css from this file, and scripts/check_website.py checks the website still uses only these colours.",
+  "about": "The Chronos palette: the team's Night and Day palettes (agreed 2026-12-10, from the printed 'Explore your future' posters), as the website uses them since chronosleb/chronos-website#107 (the tokens at the top of src/styles/redesign/redesign.css; docs/architecture.md). scripts/build.py makes colours.css from this file, and scripts/check_website.py checks the website still uses only these colours.",
   "colours": {
     "red": {
       "hex": "#b12129",
