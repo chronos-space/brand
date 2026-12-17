@@ -27,7 +27,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = "chronos-space/chronos-website"
+REPO = "chronosleb/chronos-website"
 
 # The website's files that set colours and load fonts, and where its logos are.
 STYLESHEETS = ["src/styles/redesign/redesign.css", "src/styles/redesign/rover.css"]
