@@ -1,0 +1,1379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronos company profile</title>
+<!--
+  The Chronos company profile, 12 A4 pages. Print it from Chrome or Edge
+  (Save as PDF, A4, Margins Default, Background graphics on), or run
+  scripts/build_documents.py pdf, which writes company-profile.pdf.
+
+  Every word is the website's own (chronos-website, src/data/ and src/pages/,
+  development branch, December 2026): identity.js, services.js,
+  engineering.js, programs.js, journey.js, work.js, projects.js, people.js,
+  equipment.js, printing.js, and the headlines of the homepage, Our story,
+  Services, The space, Programs and Work. Change the website first, then
+  this page. The photos and renders in assets/ are the website's too
+  (build_documents.py --website ../website photos refreshes them).
+-->
+<link rel="stylesheet" href="chronos-print.css">
+<style>
+  /* The profile's grid: 20 mm sides, 18 mm top, the footer at 11 mm. */
+  .page {
+    padding: 18mm 20mm 26mm;
+  }
+
+  .ph .label {
+    margin-bottom: 7mm;
+  }
+
+  .ph h1 {
+    font-size: 34pt;
+    max-width: 150mm;
+  }
+
+  .ph .lead {
+    max-width: 128mm;
+    margin-top: 5.5mm;
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 8mm;
+  }
+
+  .photo {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 1.2mm;
+    background: var(--tone-2);
+  }
+
+  /* 01 Cover ------------------------------------------------------------ */
+
+  .cover {
+    padding: 0;
+  }
+
+  .cover .shot {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 196mm;
+  }
+
+  .cover .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% 50%;
+  }
+
+  /* The photo fades into Night: dark at the top for the wordmark, and into
+     the ground under the headline. */
+  .cover .shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgb(11 22 29 / 72%) 0%, rgb(11 22 29 / 0%) 26%),
+      linear-gradient(0deg, #0b161d 0%, rgb(11 22 29 / 82%) 14%, rgb(11 22 29 / 0%) 46%);
+  }
+
+  .cover .top {
+    position: absolute;
+    top: 18mm;
+    left: 20mm;
+    right: 20mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cover .top img {
+    width: 44mm;
+  }
+
+  .cover .top .label {
+    margin: 0;
+    color: var(--night-ink);
+  }
+
+  .cover .main {
+    position: absolute;
+    left: 20mm;
+    right: 20mm;
+    top: 178mm;
+  }
+
+  .cover .main .label {
+    margin-bottom: 6mm;
+  }
+
+  /* The homepage's headline: white on a red box. */
+  .boxed {
+    display: inline-block;
+    margin: 0;
+    padding: 0.06em 0.3em 0.12em;
+    background: var(--night-red-deep, #9c3231);
+    color: #fff;
+    font-size: 68pt;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .cover .lead {
+    max-width: 132mm;
+    margin-top: 8mm;
+    font-size: 13pt;
+    color: var(--night-muted);
+  }
+
+  .cover .page-foot {
+    color: var(--night-muted);
+  }
+
+  /* 02 Who we are -------------------------------------------------------- */
+
+  .who .shot {
+    height: 74mm;
+    margin: 10mm 0 9mm;
+    object-position: 50% 62%;
+  }
+
+  .who .cols p {
+    font-size: 9.4pt;
+  }
+
+  .who .facts {
+    --cols: 3;
+    position: absolute;
+    left: 20mm;
+    right: 20mm;
+    bottom: 26mm;
+    padding: 6mm 6mm 5.5mm;
+    background: var(--tone);
+    border-radius: 1.6mm;
+  }
+
+  [lang="ar"] {
+    font-family: "Noto Sans Arabic", Figtree, sans-serif;
+    font-weight: 500;
+  }
+
+  /* 03 Why ---------------------------------------------------------------- */
+
+  .why .cols {
+    margin-top: 9mm;
+  }
+
+
+  .why .second {
+    position: absolute;
+    left: 20mm;
+    right: 20mm;
+    bottom: 26mm;
+    padding: 9mm 8mm 8mm;
+    background: var(--tone);
+    border-radius: 1.6mm;
+  }
+
+  .why .cols p {
+    font-size: 10pt;
+  }
+
+  .why .second h2 {
+    font-size: 22pt;
+    letter-spacing: -0.03em;
+    max-width: 130mm;
+  }
+
+  .why .second .lead {
+    max-width: 130mm;
+    font-size: 11pt;
+    margin-top: 4mm;
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6mm;
+    margin: 9mm 0 0;
+    padding: 0;
+    counter-reset: none;
+  }
+
+  .principles li {
+    padding: 0;
+    margin: 0;
+  }
+
+  .principles li::before {
+    content: none;
+  }
+
+  .principles b {
+    display: block;
+    margin-bottom: 3mm;
+    padding-bottom: 3mm;
+    border-bottom: 0.75pt solid var(--ink);
+    font: 800 34pt/1 var(--display);
+    letter-spacing: -0.03em;
+    color: var(--red);
+  }
+
+  .principles span {
+    display: block;
+    font-weight: 600;
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+
+  /* 04 The film ----------------------------------------------------------- */
+
+  .film .chapters {
+    margin: 10mm 0 0;
+    padding: 0;
+  }
+
+  .film .chapters li {
+    display: grid;
+    grid-template-columns: 58mm 1fr;
+    gap: 7mm;
+    align-items: center;
+    padding: 0 0 5mm;
+    margin: 0 0 5mm;
+    border-bottom: 0.5pt solid var(--night-rule);
+  }
+
+  .film .chapters li:last-child {
+    border-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .film .chapters li::before {
+    content: none;
+  }
+
+  .film .chapters img {
+    width: 58mm;
+    height: 32.6mm;
+    object-fit: cover;
+    border-radius: 1mm;
+  }
+
+  .film .chapters .label {
+    margin-bottom: 2mm;
+  }
+
+  .film .chapters .label i {
+    font-style: normal;
+    color: var(--night-red);
+    margin-right: 0.8em;
+  }
+
+  .film .chapters h3 {
+    font-size: 14pt;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--night-ink);
+    margin-bottom: 1.6mm;
+  }
+
+  .film .chapters p {
+    margin: 0;
+    font-size: 8.6pt;
+    line-height: 1.5;
+    color: var(--night-muted);
+  }
+
+  /* 05 What we do --------------------------------------------------------- */
+
+  .what .head {
+    display: grid;
+    grid-template-columns: 1fr 74mm;
+    gap: 4mm;
+    align-items: center;
+  }
+
+  .what .head img {
+    width: 100mm;
+    max-width: none;
+    margin: -10mm -12mm -14mm -12mm;
+    justify-self: end;
+  }
+
+  .what .services li {
+    padding: 5.6mm 0 6mm;
+  }
+
+  .what .services h3 {
+    font-size: 13pt;
+  }
+
+  .services {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 8mm;
+    margin: 9mm 0 0;
+    padding: 0;
+    border-top: 0.75pt solid var(--ink);
+  }
+
+  .services li {
+    display: grid;
+    grid-template-columns: 11mm 1fr;
+    padding: 4.4mm 0 4.6mm;
+    margin: 0;
+    border-bottom: 0.5pt solid var(--rule);
+  }
+
+  .services li::before {
+    content: none;
+  }
+
+  .services .n {
+    font: 800 7pt/1.9 var(--text);
+    letter-spacing: 0.1em;
+    color: var(--red);
+  }
+
+  .services h3 {
+    font-size: 12pt;
+    margin-bottom: 1mm;
+  }
+
+  .services p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 9pt;
+  }
+
+  .what .facts {
+    --cols: 2;
+    position: absolute;
+    left: 20mm;
+    right: 20mm;
+    bottom: 26mm;
+    gap: 6mm 8mm;
+    padding: 7mm 8mm 6.5mm;
+    background: var(--tone);
+    border-radius: 1.6mm;
+  }
+
+  .what .facts dd {
+    font-weight: 500;
+  }
+
+  /* 06 Programs ----------------------------------------------------------- */
+
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 9mm 0 0;
+    padding: 0;
+  }
+
+  .stages li {
+    padding: 0 0 2.6mm;
+    margin: 0;
+    border-bottom: 0.75pt solid var(--ink);
+    font: 800 6.6pt/1.2 var(--text);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    position: relative;
+  }
+
+  .stages li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: auto;
+    bottom: -1.3mm;
+    width: 2mm;
+    height: 2mm;
+    border-radius: 50%;
+    background: var(--brand);
+  }
+
+  .programs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9mm 8mm;
+    margin-top: 8mm;
+  }
+
+  .program .n {
+    display: block;
+    font: 800 7pt/1 var(--text);
+    letter-spacing: 0.12em;
+    color: var(--red);
+    margin-bottom: 3mm;
+  }
+
+  .program h2 {
+    font-size: 15pt;
+    margin-bottom: 1.4mm;
+  }
+
+  .program .theme {
+    margin: 0 0 3mm;
+    font: italic 400 12pt/1.2 var(--serif);
+    color: var(--red);
+  }
+
+  .program > p {
+    font-size: 9pt;
+    margin-bottom: 4mm;
+  }
+
+  .program .facts {
+    --cols: 1;
+    gap: 2.4mm;
+    padding-top: 3.4mm;
+    border-top: 0.5pt solid var(--rule);
+  }
+
+  .program .facts > div {
+    display: grid;
+    grid-template-columns: 19mm 1fr;
+    gap: 3mm;
+    align-items: baseline;
+  }
+
+  .program .facts dd {
+    font-weight: 500;
+    font-size: 8.6pt;
+  }
+
+  /* 07 Products ------------------------------------------------------------ */
+
+  .products .head {
+    display: grid;
+    grid-template-columns: 1fr 62mm;
+    gap: 4mm;
+    align-items: center;
+  }
+
+  .products .head img {
+    width: 96mm;
+    max-width: none;
+    margin: -10mm -20mm -16mm -14mm;
+  }
+
+  /* Renders sit behind the words they share a row with. */
+  .head > div {
+    position: relative;
+    z-index: 1;
+  }
+
+  .products .path {
+    margin-top: 22mm;
+  }
+
+  .path {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4mm;
+    margin: 12mm 0 0;
+    padding: 0;
+  }
+
+  .path li {
+    margin: 0;
+    padding: 4.2mm 0 0;
+    border-top: 0.75pt solid var(--night-rule);
+    position: relative;
+  }
+
+  .path li::before {
+    content: none;
+  }
+
+  .path li.done {
+    border-top-color: var(--night-ink);
+  }
+
+  .path li.here {
+    border-top: 2pt solid var(--night-red);
+    padding-top: 3.6mm;
+  }
+
+  .path .n {
+    display: block;
+    font: 800 6.6pt/1 var(--text);
+    letter-spacing: 0.12em;
+    color: var(--night-muted);
+    margin-bottom: 2.6mm;
+  }
+
+  .path li.here .n {
+    color: var(--night-red);
+  }
+
+  .path h3 {
+    font-size: 12pt;
+    color: var(--night-ink);
+    margin-bottom: 1.6mm;
+  }
+
+  .path p {
+    margin: 0;
+    font-size: 7.8pt;
+    line-height: 1.45;
+    color: var(--night-muted);
+  }
+
+  .where {
+    margin: 9mm 0 0;
+    padding: 4.5mm 5.5mm;
+    background: var(--night-surface);
+    border-radius: 1.6mm;
+    font-size: 9pt;
+    color: var(--night-ink);
+  }
+
+  .where .label {
+    margin-bottom: 1.4mm;
+    color: var(--night-red);
+  }
+
+  .streams {
+    position: absolute;
+    left: 20mm;
+    right: 20mm;
+    bottom: 26mm;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8mm;
+    padding-top: 7mm;
+    border-top: 0.5pt solid var(--night-rule);
+  }
+
+  .streams .label {
+    color: var(--night-muted);
+  }
+
+  .streams h3 {
+    font-size: 12.5pt;
+    color: var(--night-ink);
+    margin-bottom: 2mm;
+  }
+
+  .streams p {
+    font-size: 8.8pt;
+    color: var(--night-muted);
+    margin: 0;
+  }
+
+  /* 08–09 Work --------------------------------------------------------------- */
+
+  .feature {
+    margin-top: 9mm;
+  }
+
+  .feature img {
+    height: 84mm;
+  }
+
+  .feature .text {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8mm;
+    margin-top: 5mm;
+  }
+
+  .feature h2 {
+    font-size: 16pt;
+  }
+
+  .feature p {
+    font-size: 9pt;
+  }
+
+  .proof {
+    margin: 0;
+    padding-top: 2.4mm;
+    border-top: 0.5pt solid var(--rule);
+    font-size: 8pt;
+    line-height: 1.45;
+  }
+
+  .proof b {
+    display: block;
+    margin-bottom: 0.8mm;
+    font: 800 6.2pt/1.2 var(--text);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6mm;
+    margin-top: 8mm;
+  }
+
+  .card img {
+    height: 29mm;
+    margin-bottom: 3.4mm;
+  }
+
+  .card .label {
+    margin-bottom: 1.6mm;
+    font-size: 5.8pt;
+  }
+
+  .card h3 {
+    font-size: 10.5pt;
+    margin-bottom: 1.6mm;
+  }
+
+  .card p {
+    margin: 0 0 2.6mm;
+    font-size: 8pt;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .more .group {
+    margin-top: 5.5mm;
+  }
+
+  .more .group.first {
+    margin-top: 2mm;
+  }
+
+  .more .group h2 {
+    font-size: 15pt;
+    margin-bottom: 2.6mm;
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 8mm;
+    border-top: 0.75pt solid var(--ink);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 25mm 1fr;
+    gap: 3.4mm;
+    padding: 3mm 0;
+    border-bottom: 0.5pt solid var(--rule);
+  }
+
+  .row img {
+    height: 16mm;
+    border-radius: 0.8mm;
+  }
+
+  .row .pf {
+    margin-top: 1.2mm;
+    font-size: 7pt;
+    color: var(--ink);
+  }
+
+  .row .pf b {
+    font: 800 5.6pt/1 var(--text);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-right: 0.5em;
+  }
+
+  .row .label {
+    margin-bottom: 1mm;
+    font-size: 5.6pt;
+  }
+
+  .row h3 {
+    font-size: 9.2pt;
+    margin-bottom: 0.8mm;
+  }
+
+  .row p {
+    margin: 0;
+    font-size: 7.6pt;
+    line-height: 1.42;
+    color: var(--muted);
+  }
+
+  /* 10 The lab ---------------------------------------------------------------- */
+
+  .lab .head {
+    display: grid;
+    grid-template-columns: 1fr 70mm;
+    gap: 4mm;
+  }
+
+  .lab .head img {
+    width: 84mm;
+    margin: 0 -14mm 0 -10mm;
+  }
+
+  .kit {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr;
+    gap: 0 8mm;
+    margin: 8mm 0 0;
+    padding-top: 4mm;
+    border-top: 0.75pt solid var(--ink);
+  }
+
+  .kit .stat b {
+    display: block;
+    margin: 3mm 0 2.4mm;
+    font: 800 46pt/0.9 var(--display);
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+
+  .kit .stat span:last-child {
+    display: block;
+    font-weight: 600;
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+
+  .kit .rest {
+    margin: 0;
+  }
+
+  .kit .rest div {
+    display: grid;
+    grid-template-columns: 22mm 1fr;
+    gap: 3mm;
+    align-items: baseline;
+    padding: 2.3mm 0;
+    border-bottom: 0.5pt solid var(--rule);
+  }
+
+  .kit .rest div:first-child {
+    padding-top: 0;
+  }
+
+  .kit .rest dt {
+    font: 800 6pt/1.2 var(--text);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .kit .rest dd {
+    margin: 0;
+    font-weight: 600;
+    font-size: 9pt;
+  }
+
+  .printing {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8mm;
+    margin-top: 10mm;
+  }
+
+  .printing h2 {
+    font-size: 15pt;
+  }
+
+  .materials {
+    margin: 0;
+  }
+
+  .materials div {
+    display: grid;
+    grid-template-columns: 14mm 1fr;
+    padding: 2.2mm 0;
+    border-bottom: 0.5pt solid var(--rule);
+  }
+
+  .materials dt {
+    font-weight: 800;
+  }
+
+  .materials dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: 8.8pt;
+  }
+
+  .lab .plan {
+    position: absolute;
+    left: 20mm;
+    right: 20mm;
+    bottom: 26mm;
+    margin: 0;
+    padding: 7mm 8mm 6.5mm;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8mm;
+    align-items: center;
+  }
+
+  .lab .plan h2 {
+    margin: 0;
+    font-size: 17pt;
+  }
+
+  .lab .plan p {
+    margin: 0;
+    font-size: 9.6pt;
+  }
+
+  /* 11 The team ------------------------------------------------------------ */
+
+  .people {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6mm 5mm;
+    margin-top: 8mm;
+  }
+
+  .person img {
+    aspect-ratio: 4 / 4.6;
+    object-position: 50% 0;
+    height: auto;
+    margin-bottom: 2.6mm;
+  }
+
+  .person h3 {
+    font-size: 10pt;
+    margin-bottom: 0.6mm;
+  }
+
+  .person p {
+    margin: 0;
+    font-size: 7.8pt;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  .also {
+    margin: 6mm 0 0;
+    font-size: 9pt;
+    color: var(--muted);
+  }
+
+  .also b {
+    color: var(--ink);
+  }
+
+  .record {
+    margin-top: 7mm;
+    padding-top: 5mm;
+    border-top: 0.5pt solid var(--rule);
+  }
+
+  .record h2 {
+    font-size: 14pt;
+  }
+
+  .record dl {
+    margin: 4mm 0 0;
+  }
+
+  .record div {
+    display: grid;
+    grid-template-columns: 20mm 44mm 1fr;
+    gap: 4mm;
+    padding: 1.7mm 0;
+    border-bottom: 0.5pt solid var(--rule);
+    font-size: 7.6pt;
+    line-height: 1.4;
+  }
+
+  .record dt {
+    font-weight: 800;
+  }
+
+  .record dd {
+    margin: 0;
+  }
+
+  .record dd + dd {
+    color: var(--muted);
+  }
+
+  /* 12 Contact ------------------------------------------------------------- */
+
+  .contact {
+    padding: 0;
+  }
+
+  .contact .gear {
+    position: absolute;
+    right: -46mm;
+    top: 34mm;
+    width: 170mm;
+    opacity: 0.07;
+  }
+
+  .contact .inner {
+    position: absolute;
+    left: 20mm;
+    right: 20mm;
+    top: 18mm;
+    bottom: 26mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact .inner > img {
+    width: 44mm;
+  }
+
+  .contact h1 {
+    margin-top: 72mm;
+    font-size: 50pt;
+    max-width: 150mm;
+  }
+
+  .contact .lead {
+    margin-top: 6mm;
+    max-width: 120mm;
+    color: var(--night-muted);
+  }
+
+  .reach {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7mm 8mm;
+    margin: auto 0 0;
+    padding-top: 8mm;
+    border-top: 0.5pt solid var(--night-rule);
+  }
+
+  .reach dt {
+    margin: 0 0 1.6mm;
+    font: 800 6.4pt/1.2 var(--text);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--night-muted);
+  }
+
+  .reach dd {
+    margin: 0;
+    font: 700 13pt/1.3 var(--text);
+    color: var(--night-ink);
+  }
+
+  .reach dd.small {
+    font-size: 9pt;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .contact .page-foot {
+    color: var(--night-muted);
+  }
+</style>
+</head>
+<body class="pages">
+
+<!-- 01 Cover -->
+<section class="page night cover">
+  <div class="shot"><img src="assets/film/4-society.jpg" alt=""></div>
+  <div class="top">
+    <img src="../../logo/svg/chronos-wordmark-white.svg" alt="Chronos">
+    <span class="label">Company profile</span>
+  </div>
+  <div class="main">
+    <span class="label mark">Lebanese engineering lab and startup incubator</span>
+    <h1 class="boxed">Build it here</h1>
+    <p class="lead">Chronos is a Lebanese engineering lab that incubates projects, startups and initiatives, accumulating time and effort into a productive society.</p>
+  </div>
+  <footer class="page-foot"><span><b>chronosleb.com</b></span><span>Makdisi, Beirut, Lebanon · December 2026</span></footer>
+</section>
+
+<!-- 02 Who we are -->
+<section class="page who">
+  <div class="ph">
+    <span class="label mark">Who we are</span>
+    <h1>Built around time. Not a <em>moment</em>.</h1>
+    <p class="lead">Expertise compounds when people can commit to work that endures. That is the relationship with time behind the name Chronos.</p>
+  </div>
+  <img class="photo shot" src="assets/film/2-commitment.jpg" alt="Late in a small workshop, two people work at a bench on a rover prototype under one warm lamp: a still from the Chronos film.">
+  <div class="cols">
+    <p>Chronos is a Lebanese engineering lab and startup incubator in Beirut, with a social purpose: accumulating time and effort into a productive society. Lebanon does not lack talent; it lacks institutions that let expertise compound instead of leaving.</p>
+    <div>
+      <p>Chronos incubates Lebanese projects, startups and initiatives that solve real problems, starting with Lebanon’s, and develops products made in Lebanon for local and export markets. It helps students build their projects, from the Pre-University Program for grades 11–12 to university projects, trains graduates in applied skills, and offers engineering, software and 3D printing services.</p>
+      <p>The lab is a working environment for electronics, design, fabrication and assembly.</p>
+    </div>
+  </div>
+  <dl class="facts">
+    <div><dt>Founded</dt><dd>December 2026</dd></div>
+    <div><dt>Where</dt><dd>VFWM+H44, Makdisi, Beirut, Lebanon</dd></div>
+    <div><dt>Legal form</dt><dd>Mutual society, <span lang="ar" dir="rtl">مؤسسة تعاضدية</span></dd></div>
+    <div><dt>Team</dt><dd>Eight engineers and software developers</dd></div>
+    <div><dt>Languages</dt><dd>English, Arabic, French</dd></div>
+    <div><dt>Visits</dt><dd>By appointment</dd></div>
+  </dl>
+  <footer class="page-foot"><span><b>Chronos</b>  ·  Company profile</span><span>02</span></footer>
+</section>
+
+<!-- 03 Why Chronos -->
+<section class="page why">
+  <div class="ph">
+    <span class="label mark">Why Chronos</span>
+    <h1>Production requires <em>institutions</em>.</h1>
+    <p class="lead">The problem is not a lack of human talent or funds, but the absence of frameworks capable of organizing them for the long haul.</p>
+  </div>
+  <div class="cols">
+    <div>
+      <p>Lebanon’s prevailing economic and social model drives young people abroad and consumes the remittances they send back. Expertise accumulates in universities, then leaves with graduates. Money fuels consumption and imports instead of compounding productive capacity.</p>
+      <p>Academic programs often prepare students for economies abroad. Families fund departure, and young people inherit a narrow idea of success.</p>
+    </div>
+    <div>
+      <p>Meanwhile, local productive enterprises face high costs, shortages of skilled talent, and inadequate technical and R&amp;D infrastructure.</p>
+      <p>Before capital or labor, production is a society’s ability to organize its resources, accumulate expertise, and build institutions that can confront and reshape reality.</p>
+    </div>
+  </div>
+  <div class="second">
+    <h2>Expertise tied to real <em>possibilities</em>.</h2>
+    <p class="lead">The lab is not simply a technical space or training center. It connects the development of expertise to the country’s real needs and what is practically achievable.</p>
+    <ol class="principles">
+      <li><b>01</b><span>Work from existing resources and real constraints.</span></li>
+      <li><b>02</b><span>Develop products that can be manufactured locally.</span></li>
+      <li><b>03</b><span>Build productive capacity that lasts beyond a single project.</span></li>
+    </ol>
+  </div>
+  <footer class="page-foot"><span><b>Chronos</b>  ·  Company profile</span><span>03</span></footer>
+</section>
+
+<!-- 04 The film: from consumption to production -->
+<section class="page night film">
+  <div class="ph">
+    <span class="label mark">From consumption to production</span>
+    <h1>Time and effort, <em>accumulated</em>.</h1>
+  </div>
+  <ol class="chapters">
+    <li>
+      <img src="assets/film/0-departure.jpg" alt="">
+      <div><span class="label"><i>01</i>Departure</span><h3>A country that exports its future.</h3><p>When expertise cannot find a place to develop and produce, too many young people seek their futures elsewhere.</p></div>
+    </li>
+    <li>
+      <img src="assets/film/1-consumption.jpg" alt="">
+      <div><span class="label"><i>02</i>Consumption</span><h3>We consume. But what do we build?</h3><p>When resources circulate without building lasting productive capacity, the opportunities available to the next generation remain limited.</p></div>
+    </li>
+    <li>
+      <img src="assets/film/2-commitment.jpg" alt="">
+      <div><span class="label"><i>03</i>Commitment</span><h3>What if we built the reason to stay?</h3><p>Organizing expertise, resources, and long-term work to create productive possibilities in Lebanon.</p></div>
+    </li>
+    <li>
+      <img src="assets/film/3-production.jpg" alt="">
+      <div><span class="label"><i>04</i>Production</span><h3>From knowledge to production.</h3><p>Developing products and creating the foundations for enterprises that can sustain expertise and meaningful work.</p></div>
+    </li>
+    <li>
+      <img src="assets/film/4-society.jpg" alt="">
+      <div><span class="label"><i>05</i>Society</span><h3>A society that can build its future.</h3><p>Productive enterprises can create new opportunities, compound expertise, and strengthen Lebanon’s place in the wider economy.</p></div>
+    </li>
+  </ol>
+  <footer class="page-foot"><span><b>Chronos</b>  ·  Company profile</span><span>04</span></footer>
+</section>
+
+<!-- 05 What we do -->
+<section class="page what">
+  <div class="head ph">
+    <div>
+      <span class="label mark">What we do</span>
+      <h1>Expertise. Put to <em>work</em>.</h1>
+    </div>
+    <img src="assets/renders/circuit.jpg" alt="A controller board on brass standoffs: a processor under a finned heatsink, capacitors, connectors and status lights.">
+  </div>
+  <p class="lead" style="max-width:150mm;margin-top:6mm">Electronics and embedded systems, machines and automation, software, product design and prototyping, and 3D printing, for factories, startups, farms and institutions. The lab’s engineers work from Beirut, for clients across Lebanon and abroad. What the services earn goes back into the lab.</p>
+  <ul class="services">
+    <li><span class="n">01</span><div><h3>Software development</h3><p>Web and mobile apps, internal tools, data and AI.</p></div></li>
+    <li><span class="n">02</span><div><h3>Mechanical design</h3><p>Machines, jigs and mechanical parts, designed in CAD.</p></div></li>
+    <li><span class="n">03</span><div><h3>Electronics &amp; robotics</h3><p>Circuits, PCBs, firmware, sensors and robotic systems.</p></div></li>
+    <li><span class="n">04</span><div><h3>3D printing</h3><p>Parts and prototypes printed in the lab.</p></div></li>
+    <li><span class="n">05</span><div><h3>Custom engineering</h3><p>Automation and solutions for production lines and factories.</p></div></li>
+    <li><span class="n">06</span><div><h3>Product development support</h3><p>From idea to working prototype, toward manufacturing.</p></div></li>
+  </ul>
+  <dl class="facts">
+    <div><dt>Who it’s for</dt><dd>Factories and manufacturers, startups and product companies, farms and agri-businesses, institutions and NGOs</dd></div>
+    <div><dt>Where</dt><dd>From the lab in Beirut, for clients across Lebanon, and remotely for clients abroad</dd></div>
+    <div><dt>How a job starts</dt><dd>Scope, timing and cost agreed before work starts</dd></div>
+    <div><dt>Confidentiality</dt><dd>An NDA when you ask</dd></div>
+  </dl>
+  <footer class="page-foot"><span><b>Chronos</b>  ·  Company profile</span><span>05</span></footer>
+</section>
+
+<!-- 06 Programs -->
+<section class="page progs">
+  <div class="ph">
+    <span class="label mark">Programs</span>
+    <h1>A program for every <em>stage</em>.</h1>
+  </div>
+  <ol class="stages">
+    <li>School</li><li>University</li><li>Startup</li><li>Industry</li>
+  </ol>
+  <div class="programs">
+    <article class="program">
+      <span class="n">01</span>
+      <h2>Pre-University Program</h2>
+      <p class="theme">Explore your future.</p>
+      <p>Connect different technical skills in one project you design, build, and test. Students work in teams of no more than three on a hands-on project combining programming, engineering design, 3D design and printing, electronics, electrical systems and integration, AI applications, and robotic systems.</p>
+      <dl class="facts">
+        <div><dt>For</dt><dd>Grades 11–12</dd></div>
+        <div><dt>Duration</dt><dd>2 months</dd></div>
+        <div><dt>Schedule</dt><dd>Saturdays and Sundays, 3 hours each day</dd></div>
+        <div><dt>Subjects</dt><dd>Programming, engineering design, 3D design &amp; printing, electronics, electrical integration, AI applications, robotics</dd></div>
+      </dl>
+    </article>
+    <article class="program">
+      <span class="n">02</span>
+      <h2>Applied Skills Training</h2>
+      <p class="theme">Knowledge into practice.</p>
+      <p>Specialized expertise connected to the realities of productive work. Hands-on, theory-backed training in mechanical, electrical and electromechanical engineering, programming, architecture and civil engineering, and media.</p>
+      <dl class="facts">
+        <div><dt>For</dt><dd>University students &amp; recent graduates</dd></div>
+        <div><dt>Duration</dt><dd>2–3 months per module</dd></div>
+        <div><dt>Schedule</dt><dd>Two days weekly during the academic semester</dd></div>
+        <div><dt>Subjects</dt><dd>Mechanical, electrical and electromechanical engineering, programming, architecture &amp; civil engineering, media</dd></div>
+      </dl>
+    </article>
+    <article class="program">
+      <span class="n">03</span>
+      <h2>Product Development</h2>
+      <p class="theme">From ideas to production.</p>
+      <p>We develop products and incubate startups: university projects we turn into viable products, and our own ideas that become new startups in Lebanon, for local and export markets.</p>
+      <dl class="facts">
+        <div><dt>For</dt><dd>University teams &amp; Chronos-initiated development teams</dd></div>
+        <div><dt>Duration</dt><dd>Project development</dd></div>
+        <div><dt>Schedule</dt><dd>Agreed per project with the team</dd></div>
+        <div><dt>Subjects</dt><dd>Product development, startup incubation, research &amp; engineering, prototyping &amp; testing, production costs &amp; feasibility, market analysis, manufacturing readiness</dd></div>
+      </dl>
+    </article>
+    <article class="program">
+      <span class="n">04</span>
+      <h2>Consulting and Engineering Services</h2>
+      <p class="theme">Expertise put to work.</p>
+      <p>Technical services that connect the lab to real engineering challenges. Revenue is reinvested into expanding the lab’s infrastructure.</p>
+      <dl class="facts">
+        <div><dt>For</dt><dd>Individuals, businesses &amp; institutions</dd></div>
+        <div><dt>Duration</dt><dd>Project-based</dd></div>
+        <div><dt>Schedule</dt><dd>Agreed per project with the client</dd></div>
+        <div><dt>Subjects</dt><dd>Software development, machine design, mechanical components, electronics &amp; robotics, custom technical solutions, applied engineering</dd></div>
+      </dl>
+    </article>
+  </div>
+  <footer class="page-foot"><span><b>Chronos</b>  ·  Company profile</span><span>06</span></footer>
+</section>
+
+<!-- 07 From idea to company -->
+<section class="page night products">
+  <div class="head ph">
+    <div>
+      <span class="label mark">Product development</span>
+      <h1>From idea to <em>company</em>.</h1>
+      <p class="lead">We develop products and incubate startups: university projects we turn into viable products, and our own ideas that become new startups in Lebanon, for local and export markets.</p>
+    </div>
+    <img src="assets/renders/glove.jpg" alt="Rendering of the Sign Language glove: a black knit glove with a flex sensor along each finger, a motion sensor on the back of the hand, and a wrist unit whose display shows the translation.">
+  </div>
+  <ol class="path">
+    <li class="done"><span class="n">01</span><h3>Identify</h3><p>Identifying product opportunities, and assessing their technical and economic feasibility.</p></li>
+    <li class="done"><span class="n">02</span><h3>Research</h3><p>Building a multidisciplinary team for the research and engineering.</p></li>
+    <li class="here"><span class="n">03</span><h3>Prototype</h3><p>Designing and prototyping the product.</p></li>
+    <li><span class="n">04</span><h3>Assess</h3><p>Studying production processes and costs, and identifying potential markets.</p></li>
+    <li><span class="n">05</span><h3>Found</h3><p>Preparing the product for manufacturing, and supporting a new company that makes it.</p></li>
+  </ol>
+  <div class="where">
+    <span class="label">Where it stands</span>
+    The Sign Language Project: a glove that translates Lebanese Sign Language. The Chronos team started it in mid-2026, and it is now a working prototype.
+  </div>
+  <div class="streams">
+    <div>
+      <span class="label">Students initiate / Chronos develops</span>
+      <h3>University Project Incubation</h3>
+      <p>University students bring their own projects to Chronos. We help develop them beyond their original academic requirements, connecting technical work with the realities of production.</p>
+    </div>
+    <div>
+      <span class="label">Chronos initiates / New enterprises produce</span>
+      <h3>Development of New Productive Enterprises</h3>
+      <p>Chronos identifies productive opportunities and initiates product-development projects. Multidisciplinary teams build the required expertise and develop products with the explicit goal of establishing new productive companies in Lebanon.</p>
+    </div>
+  </div>
+  <footer class="page-foot"><span><b>Chronos</b>  ·  Company profile</span><span>07</span></footer>
+</section>
+
+<!-- 08 Selected work -->
+<section class="page work">
+  <div class="ph">
+    <span class="label mark">Selected work</span>
+    <h1>What we’ve <em>built</em>.</h1>
+  </div>
+  <article class="feature">
+    <img class="photo" src="assets/work/ishara.jpg" alt="The Ishara glove: pressure pads on every fingertip, bend sensors along every finger, a motion sensor and a wrist unit.">
+    <div class="text">
+      <div>
+        <span class="label">Product development · Inclusion</span>
+        <h2>Ishara, a glove that translates Lebanese Sign Language</h2>
+        <p>A wearable glove that reads the hand’s movements and translates Lebanese Sign Language. It is Chronos’s own first product, developed in our lab.</p>
+      </div>
+      <div>
+        <p><b>What we did.</b> The whole product, from the idea to a working prototype.</p>
+        <p><b>For.</b> Deaf and hard-of-hearing people in Lebanon, and those around them who don’t sign.</p>
+        <p class="proof"><b>Status</b>Working prototype.</p>
+      </div>
+    </div>
+  </article>
+  <div class="trio">
+    <article class="card">
+      <img class="photo" src="assets/work/landmine-robot.jpg" alt="">
+      <span class="label">Robotics · Public safety</span>
+      <h3>Autonomous landmine detection and extraction robot</h3>
+      <p>A tracked rover with a six-axis arm that maps its surroundings, drives itself and detects landmines.</p>
+      <p class="proof"><b>Proof</b>Field-tested with dummy mines.</p>
+    </article>
+    <article class="card">
+      <img class="photo" src="assets/work/fpv-drone.jpg" alt="">
+      <span class="label">Drones · Hardware</span>
+      <h3>Custom-built drone, flight-tested under GPS jamming</h3>
+      <p>A drone designed, built and tuned from first principles.</p>
+      <p class="proof"><b>Proof</b>Built and flown; GPS, radio link and flight tested, including under GPS jamming.</p>
+    </article>
+    <article class="card">
+      <img class="photo" src="assets/work/emotion-recognition-autism.jpg" alt="">
+      <span class="label">Assistive technology · AI</span>
+      <h3>Assistive emotion recognition for children with autism</h3>
+      <p>A real-time tool that reads facial expressions to support children with autism.</p>
+      <p class="proof"><b>Result</b>About 92% development accuracy; the prototype and concept were acquired after a Gulf-region competition.</p>
+    </article>
+  </div>
+  <footer class="page-foot"><span><b>Chronos</b>  ·  Company profile</span><span>08</span></footer>
+</section>
+
+<!-- 09 More work, by field (work.js: WORK_GROUPS) -->
+<section class="page work more">
+  <span class="label mark">Selected work</span>
+  <div class="group first">
+    <h2><em>Highlights</em>.</h2>
+    <div class="list">
+        <article class="row"><img class="photo" src="assets/work/road-speed-audit.jpg" alt=""><div><span class="label">Road safety · Computer vision</span><h3>Road-safety speed monitoring for municipalities</h3><p>Measures vehicle speeds on a road from one fixed camera.</p><p class="pf"><b>Proof</b> 95% of speed errors within 1.0 km/h on simulated video; not yet checked against radar on a real road.</p></div></article>
+        <article class="row"><img class="photo" src="assets/work/pre-university.jpg" alt=""><div><span class="label">STEM program · Grades 11–12</span><h3>Pre-University Program</h3><p>Two months of weekends building one robotics project in small teams.</p><p class="pf"><b>Status</b> Starts in late December 2026; sign-ups are open.</p></div></article>
+    </div>
+  </div>
+  <div class="group">
+    <h2>Robotics and <em>autonomy</em>.</h2>
+    <div class="list">
+        <article class="row"><img class="photo" src="assets/work/rotor-fault-recovery.jpg" alt=""><div><span class="label">Drones · Safety</span><h3>Fail-safe flight software for drones that lose a rotor</h3><p>Detects a failing drone rotor in milliseconds and keeps flying.</p><p class="pf"><b>Proof</b> In simulation: 200 of 200 faults detected (median 30 ms) and 56 of 56 complete rotor losses recovered.</p></div></article>
+        <article class="row"><img class="photo" src="assets/work/imu-bench.jpg" alt=""><div><span class="label">Open source · Sensors</span><h3>Open-source testing and calibration platform for motion sensors</h3><p>An open-source tool: plug in a motion sensor and see it in 3D, live.</p><p class="pf"><b>Proof</b> Published open source under the MIT licence; verified on real hardware and in flight simulation.</p></div></article>
+        <article class="row"><img class="photo" src="assets/work/star-tracker.jpg" alt=""><div><span class="label">Astronomy · Product design</span><h3>Precision star tracker for night-sky photography</h3><p>A 3D-printed mount that lets a camera follow the stars.</p><p class="pf"><b>Status</b> Designed and verified in software, with 110 automated tests; not built yet.</p></div></article>
+        <article class="row"><img class="photo" src="assets/work/pid-light-tracker.jpg" alt=""><div><span class="label">Robotics · Control</span><h3>Self-aiming two-axis light tracker</h3><p>A robot that turns to follow a light source on two axes.</p><p class="pf"><b>Proof</b> Built and working, with CAD and a circuit simulation.</p></div></article>
+    </div>
+  </div>
+  <div class="group">
+    <h2>Vision and <em>AI</em>.</h2>
+    <div class="list">
+        <article class="row"><img class="photo" src="assets/work/aerial-super-resolution.jpg" alt=""><div><span class="label">Computer vision · Mapping</span><h3>AI that sharpens satellite and drone imagery</h3><p>Sharper drone and satellite images, live or across whole maps.</p><p class="pf"><b>Proof</b> On 65 real satellite tiles at 20 cm, it loses 43% less real detail than standard upscaling.</p></div></article>
+        <article class="row"><img class="photo" src="assets/work/thermal-super-resolution.jpg" alt=""><div><span class="label">Computer vision · Edge AI</span><h3>Real-time AI enhancement for low-cost thermal cameras</h3><p>Makes a low-cost thermal camera’s video sharper, in real time.</p><p class="pf"><b>Proof</b> Doubles the resolution in real time: 20–30 frames a second on board a drone.</p></div></article>
+    </div>
+  </div>
+  <div class="group">
+    <h2>Products and <em>ventures</em>.</h2>
+    <div class="list">
+        <article class="row"><img class="photo" src="assets/work/chronos-website.jpg" alt=""><div><span class="label">Web · Interactive 3D</span><h3>The Chronos website, an interactive 3D showcase</h3><p>Our own site, with real 3D exhibits and a scroll-driven rover.</p><p class="pf"><b>Proof</b> Live at chronosleb.com.</p></div></article>
+        <article class="row"><img class="photo" src="assets/work/easypid.jpg" alt=""><div><span class="label">Open source · Control</span><h3>easyPID, open-source control software for learners and makers</h3><p>An open-source control library that shows what each part of the controller does.</p><p class="pf"><b>Proof</b> Published open source under the MIT licence, in the Arduino Library Manager.</p></div></article>
+    </div>
+  </div>
+  <footer class="page-foot"><span><b>Chronos</b>  ·  Company profile</span><span>09</span></footer>
+</section>
+
+<!-- 10 The lab -->
+<section class="page lab">
+  <div class="head ph">
+    <div>
+      <span class="label mark">The lab</span>
+      <h1>A place for productive <em>work</em>.</h1>
+      <p class="lead">Workbenches, 3D printers, soldering stations and tools in Makdisi, Beirut, for hands-on training and product development. Visits by appointment.</p>
+    </div>
+    <img src="assets/renders/rover.jpg" alt="Rendering of the rover students build in the Pre-University Program.">
+  </div>
+  <div class="kit">
+    <div class="stat"><span class="label">Fabrication</span><b>3</b><span>Bambu Lab A1 Combo 3D printers</span></div>
+    <div class="stat"><span class="label">Electronics</span><b>7</b><span>Soldering stations</span></div>
+    <dl class="rest">
+      <div><dt>Fabrication</dt><dd>Hand tools &amp; mechanical assembly</dd></div>
+      <div><dt>Electronics</dt><dd>Electronics tools &amp; components</dd></div>
+      <div><dt>Robotics</dt><dd>Educational rovers</dd></div>
+      <div><dt>Digital</dt><dd>Design &amp; programming</dd></div>
+    </dl>
+  </div>
+  <div class="printing">
+    <div>
+      <span class="label mark">3D printing</span>
+      <h2>Parts and prototypes printed in the lab.</h2>
+      <p class="small muted" style="margin-top:3mm">Prototypes, parts for student projects, replacement parts, enclosures and models. No file? The team models the part from a sketch, a photo, measurements or an idea. Pick-up at the lab by appointment, or delivery anywhere in Lebanon.</p>
+    </div>
+    <div>
+      <dl class="materials">
+        <div><dt>PLA</dt><dd>Rigid, for prototypes, models and most parts</dd></div>
+        <div><dt>PETG</dt><dd>Tougher and more heat-resistant, for functional parts</dd></div>
+        <div><dt>TPU</dt><dd>Flexible, for grips, seals and bumpers</dd></div>
+      </dl>
+      <p class="small muted" style="margin-top:3mm">Up to four colours in one part. From STL, 3MF, STEP or OBJ files.</p>
+    </div>
+  </div>
+  <div class="callout plan">
+    <h2>Plan your work at the <em>lab</em>.</h2>
+    <p>Visits and use of the workspace are by appointment: tell the team what you would like to use.</p>
+  </div>
+  <footer class="page-foot"><span><b>Chronos</b>  ·  Company profile</span><span>10</span></footer>
+</section>
+
+<!-- 11 The team -->
+<section class="page team">
+  <div class="ph">
+    <span class="label mark">The team</span>
+    <h1>The people who run the <em>lab</em>.</h1>
+    <p class="lead">Eight engineers and software developers. They mentor university projects and run the programs.</p>
+  </div>
+  <div class="people">
+    <article class="person"><img class="photo" src="assets/people/razan-hmede.jpg" alt="Razan Hmede"><h3>Razan Hmede</h3><p>Robotics Engineer</p></article>
+    <article class="person"><img class="photo" src="assets/people/rami-kronbi.jpg" alt="Rami Kronbi"><h3>Rami Kronbi</h3><p>Robotics &amp; Perception Engineer</p></article>
+    <article class="person"><img class="photo" src="assets/people/mohammad-el-hajj-hassan.jpg" alt="Mohammad El Hajj Hassan"><h3>Mohammad El Hajj Hassan</h3><p>Electronics Engineer</p></article>
+    <article class="person"><img class="photo" src="assets/people/hawraa-alhellani.jpg" alt="Hawraa AlHellani"><h3>Hawraa AlHellani</h3><p>Electrical Systems Engineer</p></article>
+    <article class="person"><img class="photo" src="assets/people/raghad-hmede.jpg" alt="Raghad Hmede"><h3>Raghad Hmede</h3><p>Software Developer</p></article>
+    <article class="person"><img class="photo" src="assets/people/hadi-hosni.jpg" alt="Hadi Hosni"><h3>Hadi Hosni</h3><p>Software Developer</p></article>
+    <article class="person"><img class="photo" src="assets/people/najib-kheireddine.jpg" alt="Najib Kheireddine"><h3>Najib Kheireddine</h3><p>Electronics Engineer</p></article>
+  </div>
+  <p class="also">Also on the team: <b>Mohammad Younes</b>, Mechanical Engineer.</p>
+  <div class="record">
+    <h2>Our members’ <em>record</em>.</h2>
+    <dl>
+      <div><dt>2026</dt><dd>CodewithSerah bootcamp and LAU Byblos</dd><dd>Sessions on Git and GitHub and on “The Long Way into AI”, then a hands-on Git workshop for the LAU Byblos Software Engineering Club.</dd></div>
+      <div><dt>2025</dt><dd>GDG DevFest Tripoli</dd><dd>A talk on running multimodal AI assistants on small hardware.</dd></div>
+      <div><dt>2021–2024</dt><dd>NASA Space Apps Beirut</dd><dd>Lead technical organiser and mentor: technical bootcamps on NASA data for 250–400 participants a year; teams mentored to the global top 10 six times.</dd></div>
+      <div><dt>2021–2024</dt><dd>National Physics Day</dd><dd>Founded and led it across four universities: UOB, LAU, AUB and LU.</dd></div>
+      <div><dt>2023</dt><dd>World Robot Olympiad Lebanon</dd><dd>Second place in Future Engineers, among more than 95 teams, with a self-driving car built in 20 days.</dd></div>
+    </dl>
+  </div>
+  <footer class="page-foot"><span><b>Chronos</b>  ·  Company profile</span><span>11</span></footer>
+</section>
+
+<!-- 12 Contact -->
+<section class="page night contact">
+  <img class="gear" src="../../logo/svg/chronos-mark-white.svg" alt="">
+  <div class="inner">
+    <img src="../../logo/svg/chronos-wordmark-white.svg" alt="Chronos">
+    <h1>Start a <em>conversation</em>.</h1>
+    <p class="lead">A program. A project. A productive collaboration.</p>
+    <dl class="reach">
+      <div><dt>Email</dt><dd>team@chronosleb.com</dd></div>
+      <div><dt>Phone and WhatsApp</dt><dd>+961 71 170 226</dd></div>
+      <div><dt>The lab</dt><dd>VFWM+H44, Makdisi<br>Beirut, Lebanon</dd></div>
+      <div><dt>Website</dt><dd>chronosleb.com</dd></div>
+      <div><dt>Visits</dt><dd class="small">Visits to the lab are by appointment.</dd></div>
+      <div><dt>Follow</dt><dd class="small">linkedin.com/company/chronosleb<br>instagram.com/chronosleb · x.com/chronosleb<br>github.com/chronosleb</dd></div>
+    </dl>
+  </div>
+  <footer class="page-foot"><span><b>Chronos</b>  ·  Lebanese engineering lab and startup incubator</span><span>12</span></footer>
+</section>
+
+</body>
+</html>

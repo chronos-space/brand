@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronos letter</title>
+<!--
+  A Chronos letter on the letterhead. Open it in Chrome or Edge, click any
+  outlined text to change it, then Print > Save as PDF (A4, Margins Default,
+  Background graphics on). What you type stays in this browser.
+-->
+<link rel="stylesheet" href="chronos-print.css">
+<style>
+  .address {
+    display: grid;
+    grid-template-columns: 1fr 52mm;
+    gap: 10mm;
+    margin-bottom: 13mm;
+  }
+
+  .address .to {
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+
+  .address .to .name {
+    font-weight: 700;
+  }
+
+  .address .facts {
+    --cols: 1;
+    gap: 3.4mm;
+  }
+
+  .subject {
+    margin: 0 0 7mm;
+    font-size: 14pt;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .body {
+    font-size: 10pt;
+    line-height: 1.62;
+  }
+
+  .body p,
+  .body div {
+    margin: 0 0 0.95em;
+  }
+
+  .sign-off {
+    margin-top: 7mm;
+    font-size: 10pt;
+    break-inside: avoid;
+  }
+
+  .sign-off .space {
+    height: 17mm;
+  }
+
+  .sign-off .who {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .sign-off .what {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  /* ?blank=1: only the letterhead, to print on. */
+  .blank .address,
+  .blank .subject,
+  .blank .body,
+  .blank .sign-off {
+    display: none;
+  }
+</style>
+</head>
+<body class="doc" data-doc="letter">
+
+<div class="toolbar">
+  <img class="wordmark" src="../../logo/svg/chronos-wordmark-white.svg" alt="Chronos">
+  <span class="title">Letter</span>
+  <span class="hint">Click any outlined text to change it. Then print: Save as PDF, A4, Margins Default, Background graphics on.</span>
+  <span class="actions">
+    <button type="button" data-action="reset">Reset</button>
+    <button type="button" class="primary" data-action="print">Print or save PDF</button>
+  </span>
+</div>
+
+<main class="desk">
+  <article class="sheet">
+    <header class="letterhead">
+      <img class="wordmark" src="../../logo/svg/chronos-wordmark-red.svg" alt="Chronos">
+      <p class="kind">Lebanese engineering lab<br>and startup incubator</p>
+    </header>
+
+    <section class="address">
+      <div class="to">
+        <span class="label">To</span>
+        <div class="name" data-field="to-name" data-running="top-left">Recipient name</div>
+        <div data-field="to-address" data-multiline>Title<br>Organisation<br>Street and building<br>City, Country</div>
+      </div>
+      <dl class="facts">
+        <div><dt>Date</dt><dd data-field="date" data-today data-running="top-right">19 December 2026</dd></div>
+        <div><dt>Our reference</dt><dd data-field="our-ref">CHR-L-0000</dd></div>
+        <div><dt>Your reference</dt><dd data-field="your-ref">—</dd></div>
+      </dl>
+    </section>
+
+    <h2 class="subject" data-field="subject">Subject of the letter, in one line</h2>
+
+    <div class="body" data-field="body" data-multiline>
+      <p>Dear Recipient name,</p>
+      <p>Thank you for your interest in Chronos. Chronos is a Lebanese engineering lab that incubates projects, startups and initiatives, accumulating time and effort into a productive society.</p>
+      <p>Write the purpose of your letter here, in a few short paragraphs. Keep it to one page where you can; a second page carries the recipient, the date and the page number at the top.</p>
+      <p>We would be glad to hear from you at team@chronosleb.com, or on +961 71 170 226.</p>
+    </div>
+
+    <div class="sign-off">
+      <p data-field="closing">Kind regards,</p>
+      <div class="space"></div>
+      <p class="who" data-field="from-name">Your name</p>
+      <p class="what" data-field="from-title">Your title, Chronos</p>
+    </div>
+  </article>
+</main>
+
+<script src="chronos-fill.js"></script>
+</body>
+</html>

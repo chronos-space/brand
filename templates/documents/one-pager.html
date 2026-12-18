@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronos at a glance</title>
+<!--
+  Chronos on one A4 page: the company profile (company-profile.html) in
+  short, for events, emails and first meetings. Print it from Chrome or Edge
+  (Save as PDF, A4, Margins Default, Background graphics on), or run
+  scripts/build_documents.py pdf, which writes one-pager.pdf.
+  Every word is the website's own; see company-profile.html for the sources.
+-->
+<link rel="stylesheet" href="chronos-print.css">
+<style>
+  .page {
+    padding: 0;
+  }
+
+  /* The Night band: the film's last still, the name, the headline. */
+  .band {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 92mm;
+    padding: 15mm 20mm 0;
+    overflow: hidden;
+  }
+
+  .band .shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 40%;
+  }
+
+  .band::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, #0b161d 0%, rgb(11 22 29 / 88%) 42%, rgb(11 22 29 / 20%) 78%, rgb(11 22 29 / 10%) 100%),
+      linear-gradient(0deg, rgb(11 22 29 / 70%) 0%, rgb(11 22 29 / 0%) 40%);
+  }
+
+  .band > *:not(.shot) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .band .wordmark {
+    width: 38mm;
+  }
+
+  .band .label {
+    margin: 17mm 0 4.5mm;
+  }
+
+  .boxed {
+    display: inline-block;
+    margin: 0;
+    padding: 0.06em 0.3em 0.12em;
+    background: #9c3231;
+    color: #fff;
+    font-size: 44pt;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .band .lead {
+    max-width: 112mm;
+    margin-top: 6mm;
+    font-size: 11pt;
+    color: var(--night-ink);
+  }
+
+  /* The white part. */
+  .body {
+    position: absolute;
+    top: 103mm;
+    left: 20mm;
+    right: 20mm;
+  }
+
+  .three {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    gap: 8mm;
+  }
+
+  .three h2 {
+    font-size: 13pt;
+    margin-bottom: 3mm;
+  }
+
+  .three p {
+    font-size: 8.4pt;
+    line-height: 1.5;
+    margin-bottom: 0.7em;
+  }
+
+  .compact {
+    margin: 0;
+    padding: 0;
+    border-top: 0.75pt solid var(--ink);
+  }
+
+  .compact li {
+    padding: 1.45mm 0;
+    margin: 0;
+    border-bottom: 0.5pt solid var(--rule);
+    font-size: 8.2pt;
+    line-height: 1.35;
+  }
+
+  .compact li::before {
+    content: none;
+  }
+
+  .three h2.lab {
+    margin-top: 5mm;
+  }
+
+  .compact b {
+    display: block;
+    font-weight: 700;
+  }
+
+  .compact span {
+    color: var(--muted);
+    font-size: 7.6pt;
+  }
+
+  .work {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5mm;
+    margin-top: 7mm;
+    padding-top: 5.5mm;
+    border-top: 0.5pt solid var(--rule);
+  }
+
+  .work h2 {
+    grid-column: 1 / -1;
+    font-size: 13pt;
+    margin: 0;
+  }
+
+  .work img {
+    width: 100%;
+    height: 21mm;
+    object-fit: cover;
+    border-radius: 0.8mm;
+    margin-bottom: 2.2mm;
+  }
+
+  .work h3 {
+    font-size: 8.4pt;
+    line-height: 1.22;
+    margin-bottom: 0.8mm;
+  }
+
+  .work p {
+    margin: 0;
+    font-size: 7.2pt;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .reach {
+    position: absolute;
+    left: 20mm;
+    right: 20mm;
+    bottom: 12mm;
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    justify-content: space-between;
+    gap: 6mm;
+    padding-top: 4.5mm;
+    border-top: 0.75pt solid var(--ink);
+  }
+
+  .reach dt {
+    margin-bottom: 1.2mm;
+    font: 800 6pt/1.2 var(--text);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .reach dd {
+    margin: 0;
+    font-weight: 700;
+    font-size: 9pt;
+  }
+</style>
+</head>
+<body class="pages">
+
+<section class="page">
+  <header class="band night">
+    <img class="shot" src="assets/film/4-society.jpg" alt="">
+    <img class="wordmark" src="../../logo/svg/chronos-wordmark-white.svg" alt="Chronos">
+    <span class="label mark">Lebanese engineering lab and startup incubator</span>
+    <h1 class="boxed">Build it here</h1>
+    <p class="lead">Chronos is a Lebanese engineering lab that incubates projects, startups and initiatives, accumulating time and effort into a productive society.</p>
+  </header>
+
+  <div class="body">
+    <div class="three">
+      <section>
+        <h2>Who we are</h2>
+        <p>Chronos is a Lebanese engineering lab and startup incubator in Beirut, with a social purpose: accumulating time and effort into a productive society. Lebanon does not lack talent; it lacks institutions that let expertise compound instead of leaving.</p>
+        <p>Chronos incubates Lebanese projects, startups and initiatives that solve real problems, starting with Lebanon’s, and develops products made in Lebanon for local and export markets.</p>
+        <p>The lab is a working environment for electronics, design, fabrication and assembly.</p>
+      </section>
+      <section>
+        <h2>What we build <em>here</em>.</h2>
+        <ul class="compact">
+          <li><b>Software development</b><span>Web and mobile apps, internal tools, data and AI.</span></li>
+          <li><b>Mechanical design</b><span>Machines, jigs and mechanical parts, designed in CAD.</span></li>
+          <li><b>Electronics &amp; robotics</b><span>Circuits, PCBs, firmware, sensors and robotic systems.</span></li>
+          <li><b>3D printing</b><span>Parts and prototypes printed in the lab.</span></li>
+          <li><b>Custom engineering</b><span>Automation and solutions for production lines and factories.</span></li>
+          <li><b>Product development support</b><span>From idea to working prototype, toward manufacturing.</span></li>
+        </ul>
+      </section>
+      <section>
+        <h2>A program for every <em>stage</em>.</h2>
+        <ul class="compact">
+          <li><b>Pre-University Program</b><span>Grades 11–12 · 2 months</span></li>
+          <li><b>Applied Skills Training</b><span>University students &amp; recent graduates · 2–3 months per module</span></li>
+          <li><b>Product Development</b><span>University teams &amp; Chronos-initiated development teams</span></li>
+          <li><b>Consulting and Engineering Services</b><span>Individuals, businesses &amp; institutions · project-based</span></li>
+        </ul>
+        <h2 class="lab">The lab</h2>
+        <ul class="compact">
+          <li><b>3 Bambu Lab A1 Combo 3D printers</b></li>
+          <li><b>7 soldering stations</b></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="work">
+      <h2>What we’ve <em>built</em>.</h2>
+      <article><img src="assets/work/ishara.jpg" alt=""><h3>Ishara, a glove that translates Lebanese Sign Language</h3><p>Working prototype.</p></article>
+      <article><img src="assets/work/landmine-robot.jpg" alt=""><h3>Autonomous landmine detection and extraction robot</h3><p>Field-tested with dummy mines.</p></article>
+      <article><img src="assets/work/fpv-drone.jpg" alt=""><h3>Custom-built drone, flight-tested under GPS jamming</h3><p>Built and flown.</p></article>
+      <article><img src="assets/work/road-speed-audit.jpg" alt=""><h3>Road-safety speed monitoring for municipalities</h3><p>Measures vehicle speeds on a road from one fixed camera.</p></article>
+    </div>
+  </div>
+
+  <dl class="reach">
+    <div><dt>Email</dt><dd>team@chronosleb.com</dd></div>
+    <div><dt>Phone and WhatsApp</dt><dd>+961 71 170 226</dd></div>
+    <div><dt>The lab</dt><dd>VFWM+H44, Makdisi, Beirut, Lebanon</dd></div>
+    <div><dt>Website</dt><dd>chronosleb.com</dd></div>
+  </dl>
+</section>
+
+</body>
+</html>
