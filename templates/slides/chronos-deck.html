@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-look="night" data-footer="chronosleb.com">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronos deck</title>
+<!--
+  The Chronos slide deck, in one HTML file. Written by hand: edit it.
+
+  Use it from its place in the brand kit (templates/slides/), where it finds
+  the fonts (../../fonts/) and the logos (../../logo/svg/). Nothing loads
+  from the internet.
+
+  Present: open it in a browser. Right arrow, Space or a click: next slide.
+  Left arrow or a click on the left third: back. Home and End: first and
+  last. F: full screen. L: switch between Night and Day (or open it as
+  chronos-deck.html?look=day).
+  Print to PDF (Ctrl+P, "Save as PDF", margins None, background graphics
+  on): one 16:9 slide per page, 13.333 x 7.5 in, in the look on screen.
+
+  Write slides: one <section> per slide, with the layout as its class.
+  The script adds the logo, the faint gear, the footer and the slide number,
+  so a section holds only its words. The layouts, the same as the
+  PowerPoint template's:
+
+    cover        p.label, h1 (one <em> at most), p.lead, p.meta
+    section      p.number (two digits), h2, p.lead
+    text         p.label, h2, div.body (p, ul)
+    columns      p.label, h2, two div.col (h3, p)
+    picture      p.label, h2, p, img.photo
+    statement    p.label, h2
+    numbers      p.label, h2, three div.stat (b, h3, p)
+    steps        p.label, h2, three or four div.step (b, h3, p)
+    people       p.label, h2, up to four figure (img or div.portrait, h3, p)
+    quote        p.label, blockquote, p.name, p.role
+    title-only   p.label, h2, then your own content (div.cards, table)
+    closing      p.label (the box and the contacts are added)
+
+  Look: data-look="night" (dark) or "day" (light) on <html> for the whole
+  deck; one look per deck. Footer text: data-footer on <html>.
+
+  The rules (palette, fonts, wording) are in AI-BRIEF.md, next to this file.
+-->
+<style>
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../../fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: block;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("../../fonts/figtree-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: block;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../../fonts/newsreader-italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: block;
+}
+
+/* The palette (colours/colours.json). Night: the dark look; Day: the light one. */
+:root,
+[data-look="night"] {
+  --bg: #0b161d;
+  --surface: #132430;
+  --rule: #34505f;
+  --text: #e3ecef;
+  --muted: #9db0ba;
+  --red-text: #ff6f6a;
+  --box: #9c3231;
+  --red: #b12129;
+  --gear: 0.14;
+  --stand-in: 0.16;
+}
+[data-look="day"] {
+  --bg: #eef3f5;
+  --surface: #ffffff;
+  --surface-2: #e3ecef;
+  --rule: #c4d1d7;
+  --text: #243b49;
+  --muted: #56646d;
+  --red-text: #9c3231;
+  --box: #9c3231;
+  --red: #b12129;
+  --gear: 0.08;
+  --stand-in: 0.12;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: #0b161d;
+  font-family: "Figtree", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+  overflow: hidden;
+}
+[data-look="day"] body { background: #c4d1d7; }
+
+/* Every slide is 1280 x 720 px (13.333 x 7.5 in), scaled to fit the window. */
+.deck {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1280px;
+  height: 720px;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+}
+section {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  padding: 60px 80px 0;
+  background: var(--bg);
+  color: var(--text);
+}
+section.on { display: block; }
+
+/* Type */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 24px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.label::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+}
+h1, h2, h3, blockquote {
+  margin: 0;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+h1 { font-size: 80px; line-height: 0.92; }
+h2 { margin-top: 28px; max-width: 928px; font-size: 50px; line-height: 0.98; letter-spacing: -0.025em; }
+h3 { font-size: 26px; line-height: 1.08; letter-spacing: -0.015em; }
+h1 em, h2 em, blockquote em {
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--red-text);
+}
+p { margin: 0; }
+.lead { color: var(--muted); font-size: 21px; line-height: 1.45; }
+.meta { color: var(--muted); font-size: 15px; font-weight: 700; letter-spacing: 0.04em; }
+
+/* Logo, gear and footer: added by the script */
+.wordmark { display: block; width: 120px; }
+.wordmark.red { display: none; }
+[data-look="day"] .wordmark.white { display: none; }
+[data-look="day"] .wordmark.red { display: block; }
+.top-mark { position: absolute; top: 64px; left: 80px; }
+.top-mark .wordmark { width: 176px; }
+.gear {
+  position: absolute;
+  top: 34px;
+  left: 810px;
+  height: 700px;
+  opacity: var(--gear);
+  pointer-events: none;
+}
+.foot {
+  position: absolute;
+  right: 80px;
+  bottom: 40px;
+  left: 80px;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.foot .site { margin-left: auto; }
+.foot .num { width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Cover */
+.cover .label { position: absolute; top: 292px; }
+.cover h1 { position: absolute; top: 328px; max-width: 832px; }
+.cover .lead { position: absolute; top: 532px; max-width: 640px; }
+.cover .meta { position: absolute; top: 656px; }
+
+/* Section */
+.section .number {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 96px;
+  margin-top: 136px;
+  background: var(--box);
+  color: #ffffff;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-size: 53px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.section h2 { margin-top: 32px; font-size: 72px; line-height: 0.92; letter-spacing: -0.03em; }
+.section .lead { position: absolute; top: 512px; max-width: 640px; }
+
+/* Title and text */
+.text { display: grid; grid-template-columns: 448px 544px; grid-template-rows: 24px auto; column-gap: 128px; }
+.text .label { grid-column: 1 / -1; }
+.text h2 { grid-column: 1; }
+.text .body { grid-column: 2; margin-top: 34px; font-size: 22.5px; line-height: 1.4; }
+.body p + p, .body p + ul { margin-top: 12px; }
+.body ul { margin: 12px 0 0; padding: 0; list-style: none; }
+.body li { position: relative; padding-left: 32px; font-size: 20.5px; line-height: 1.4; }
+.body li + li { margin-top: 8px; }
+.body li::before { content: "\2013"; position: absolute; left: 0; color: var(--muted); }
+
+/* Two columns */
+.columns .cols { display: grid; grid-template-columns: 512px 512px; column-gap: 96px; position: absolute; top: 280px; left: 80px; }
+.col { border-top: 1px solid var(--rule); padding-top: 20px; }
+.col p { margin-top: 16px; font-size: 20px; line-height: 1.45; }
+
+/* Picture and text */
+.picture h2 { max-width: 448px; }
+.picture > p:not(.label) { position: absolute; bottom: 128px; left: 80px; width: 448px; color: var(--muted); font-size: 18.5px; line-height: 1.45; }
+.picture .photo { position: absolute; top: 0; right: 0; width: 640px; height: 720px; object-fit: cover; }
+.picture .foot { right: 720px; }
+.picture .foot .site { display: none; }
+.picture .foot .num { margin-left: auto; }
+
+/* Statement */
+.statement h2 { position: absolute; top: 360px; left: 80px; margin: 0; transform: translateY(-50%); font-size: 72px; line-height: 0.95; letter-spacing: -0.03em; }
+
+/* Three numbers and steps */
+.stats, .steps-row { position: absolute; top: 288px; left: 80px; display: grid; width: 1120px; }
+.stats { grid-template-columns: repeat(3, 352px); column-gap: 32px; }
+.stat { border-top: 1px solid var(--rule); padding-top: 14px; }
+.stat b { display: block; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 85px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.stat h3 { margin-top: 26px; font-family: "Figtree", system-ui, sans-serif; font-size: 18.5px; font-weight: 700; letter-spacing: 0; }
+.stat p { margin-top: 8px; color: var(--muted); font-size: 16.5px; line-height: 1.45; }
+.steps-row { top: 280px; grid-template-columns: repeat(4, 256px); column-gap: 32px; border-top: 0; }
+.steps-row::before { content: ""; position: absolute; top: 36px; right: 0; left: 0; height: 1px; background: var(--rule); }
+.step b { display: block; height: 22px; color: var(--red-text); font-size: 14.5px; font-weight: 700; letter-spacing: 0.14em; }
+.step h3 { margin-top: 38px; }
+.step p { margin-top: 14px; color: var(--muted); font-size: 18.5px; line-height: 1.45; }
+
+/* People */
+.people h2 { margin-top: 28px; }
+.team { position: absolute; top: 212px; left: 80px; display: grid; grid-template-columns: repeat(4, 256px); column-gap: 32px; }
+.team figure { margin: 0; }
+.team img, .portrait { display: block; width: 256px; height: 288px; object-fit: cover; background: var(--surface); }
+[data-look="day"] .portrait { background: var(--surface-2); }
+.portrait { display: grid; place-items: center; }
+.portrait::after { content: ""; width: 58px; height: 60px; background: url("../../logo/svg/chronos-mark-white.svg") center / contain no-repeat; opacity: var(--stand-in); }
+[data-look="day"] .portrait::after { background-image: url("../../logo/svg/chronos-mark-black.svg"); }
+.team h3 { margin-top: 16px; font-family: "Figtree", system-ui, sans-serif; font-size: 18.5px; font-weight: 700; letter-spacing: 0; }
+.team p { margin-top: 6px; color: var(--muted); font-size: 16.5px; }
+
+/* Quote */
+.quote::before {
+  content: "\201C";
+  position: absolute;
+  top: 96px;
+  left: 74px;
+  color: var(--red-text);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 133px;
+  font-style: italic;
+  line-height: 1;
+}
+.quote blockquote { position: absolute; top: 224px; left: 80px; max-width: 928px; font-size: 42.5px; line-height: 1.04; letter-spacing: -0.02em; }
+.quote .name { position: absolute; top: 480px; font-size: 18.5px; font-weight: 700; }
+.quote .role { position: absolute; top: 508px; color: var(--muted); font-size: 16.5px; }
+
+/* Title only: cards and tables */
+.cards { position: absolute; top: 240px; left: 80px; display: grid; grid-template-columns: repeat(3, 352px); gap: 16px 32px; }
+.card { min-height: 172px; padding: 24px 28px 20px; background: var(--surface); }
+.card p { margin-top: 10px; color: var(--muted); font-size: 18.5px; line-height: 1.4; }
+table { position: absolute; top: 252px; left: 80px; width: 1120px; border-collapse: collapse; }
+th { height: 36px; padding: 0 16px 0 0; color: var(--muted); font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-align: left; text-transform: uppercase; border-bottom: 1px solid var(--rule); }
+td { height: 72px; padding: 8px 16px 8px 0; color: var(--muted); font-size: 18.5px; line-height: 1.35; border-bottom: 1px solid var(--rule); }
+td:first-child { width: 64px; color: var(--red-text); font-size: 14.5px; font-weight: 700; letter-spacing: 0.14em; }
+td:nth-child(2) { color: var(--text); font-weight: 700; }
+
+/* Closing: the homepage's headline, white on its red box, and the contacts */
+.closing .label { position: absolute; top: 292px; }
+.sign-off {
+  position: absolute;
+  top: 328px;
+  left: 80px;
+  padding: 0.06em 0.34em 0.12em;
+  background: var(--box);
+  color: #ffffff;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.contacts { position: absolute; top: 612px; left: 80px; display: grid; grid-template-columns: 256px 256px 160px 352px; column-gap: 32px; }
+.contacts dt { color: var(--muted); font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.contacts dd { margin: 10px 0 0; font-size: 20px; font-weight: 700; white-space: nowrap; }
+
+/* The counter and hints on screen; not printed */
+.hud {
+  position: fixed;
+  right: 16px;
+  bottom: 12px;
+  color: #9db0ba;
+  font: 700 12px/1 "Figtree", system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+[data-look="day"] .hud { color: #243b49; }
+
+@page { size: 13.333in 7.5in; margin: 0; }
+@media print {
+  html, body { height: auto; overflow: visible; background: none; }
+  .deck { position: static; width: auto; height: auto; transform: none; }
+  section {
+    position: relative;
+    display: block;
+    width: 13.333in;
+    height: 7.5in;
+    break-after: page;
+  }
+  section:last-child { break-after: auto; }
+  .hud { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<section class="cover">
+  <p class="label">Lebanese engineering lab and startup incubator</p>
+  <h1>Build it <em>here</em></h1>
+  <p class="lead">Accumulating time and effort into a productive society.</p>
+  <p class="meta">Presenter name · Date</p>
+</section>
+
+<section class="section">
+  <p class="number">01</p>
+  <h2>Programs</h2>
+  <p class="lead">Pre-University Program, Applied Skills Training, Product Development, and Consulting and Engineering Services.</p>
+</section>
+
+<section class="text">
+  <p class="label">The lab</p>
+  <h2>What we build <em>here</em>.</h2>
+  <div class="body">
+    <p>The lab is a working environment for electronics, design, fabrication and assembly.</p>
+    <ul>
+      <li>Software development</li>
+      <li>Mechanical design</li>
+      <li>Electronics &amp; robotics</li>
+      <li>3D printing</li>
+      <li>Custom engineering</li>
+      <li>Product development support</li>
+    </ul>
+  </div>
+</section>
+
+<section class="columns">
+  <p class="label">Program 03 · Product Development</p>
+  <h2>Two complementary <em>paths</em>.</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>University Project Incubation</h3>
+      <p>University students bring their own projects to Chronos. We help develop them beyond their original academic requirements, connecting technical work with the realities of production.</p>
+    </div>
+    <div class="col">
+      <h3>Development of New Productive Enterprises</h3>
+      <p>Chronos identifies productive opportunities and initiates product-development projects. Multidisciplinary teams build the required expertise and develop products with the explicit goal of establishing new productive companies in Lebanon.</p>
+    </div>
+  </div>
+</section>
+
+<section class="picture">
+  <p class="label">Product development</p>
+  <h2>From ideas to <em>production</em>.</h2>
+  <p>We develop products and incubate startups: university projects we turn into viable products, and our own ideas that become new startups in Lebanon, for local and export markets.</p>
+  <img class="photo" src="assets/production.jpg" alt="A production line with the Chronos sign on the wall, from the homepage film">
+</section>
+
+<section class="statement">
+  <p class="label">Services</p>
+  <h2>Expertise. Put to <em>work</em>.</h2>
+</section>
+
+<section class="numbers">
+  <p class="label">Robotics and autonomy</p>
+  <h2>Fail-safe flight software<br>for drones that lose a rotor</h2>
+  <div class="stats">
+    <div class="stat"><b>200/200</b><h3>Faults detected</h3><p>In simulation.</p></div>
+    <div class="stat"><b>30 ms</b><h3>Median time to detect a fault</h3><p>Detects a failing drone rotor in milliseconds and keeps flying.</p></div>
+    <div class="stat"><b>56/56</b><h3>Complete rotor losses recovered</h3><p>Keeps the drone flying, even after it loses a rotor completely.</p></div>
+  </div>
+</section>
+
+<section class="steps">
+  <p class="label">Chronos initiates / new enterprises produce</p>
+  <h2>Development of new productive <em>enterprises</em>.</h2>
+  <div class="steps-row">
+    <div class="step"><b>01</b><h3>Identify opportunity</h3><p>Identifying product opportunities. Assessing technical and economic feasibility.</p></div>
+    <div class="step"><b>02</b><h3>Research &amp; develop</h3><p>Building multidisciplinary development teams. Research and engineering.</p></div>
+    <div class="step"><b>03</b><h3>Design &amp; prototype</h3><p>Designing and prototyping products.</p></div>
+    <div class="step"><b>04</b><h3>Assess production</h3><p>Studying production processes and costs. Identifying potential markets.</p></div>
+  </div>
+</section>
+
+<section class="people">
+  <p class="label">People</p>
+  <h2>The people who run the <em>lab</em>.</h2>
+  <div class="team">
+    <figure><div class="portrait"></div><h3>Razan Hmede</h3><p>Robotics Engineer</p></figure>
+    <figure><div class="portrait"></div><h3>Rami Kronbi</h3><p>Robotics &amp; Perception Engineer</p></figure>
+    <figure><div class="portrait"></div><h3>Mohammad Younes</h3><p>Mechanical Engineer</p></figure>
+    <figure><div class="portrait"></div><h3>Mohammad El Hajj Hassan</h3><p>Electronics Engineer</p></figure>
+  </div>
+</section>
+
+<section class="quote">
+  <p class="label">Our story</p>
+  <blockquote>Lebanon does not lack talent; it lacks institutions that let expertise compound instead of leaving.</blockquote>
+  <p class="name">Chronos</p>
+  <p class="role">Lebanese engineering lab and startup incubator</p>
+</section>
+
+<section class="title-only">
+  <p class="label">Services</p>
+  <h2>Engineering, in <em>context</em>.</h2>
+  <div class="cards">
+    <div class="card"><h3>Software development</h3><p>Web and mobile apps, internal tools, data and AI.</p></div>
+    <div class="card"><h3>Mechanical design</h3><p>Machines, jigs and mechanical parts, designed in CAD.</p></div>
+    <div class="card"><h3>Electronics &amp; robotics</h3><p>Circuits, PCBs, firmware, sensors and robotic systems.</p></div>
+    <div class="card"><h3>3D printing</h3><p>Parts and prototypes printed in the lab.</p></div>
+    <div class="card"><h3>Custom engineering</h3><p>Automation and solutions for production lines and factories.</p></div>
+    <div class="card"><h3>Product development support</h3><p>From idea to working prototype, toward manufacturing.</p></div>
+  </div>
+</section>
+
+<section class="title-only">
+  <p class="label">Programs</p>
+  <h2>A program for every <em>stage</em>.</h2>
+  <table>
+    <thead><tr><th></th><th>Program</th><th>For</th><th>Duration</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td>Pre-University Program</td><td>Grades 11–12</td><td>2 months</td></tr>
+      <tr><td>02</td><td>Applied Skills Training</td><td>University students &amp; recent graduates</td><td>2–3 months per module</td></tr>
+      <tr><td>03</td><td>Product Development</td><td>University teams &amp; Chronos-initiated development teams</td><td>Project development</td></tr>
+      <tr><td>04</td><td>Consulting and Engineering Services</td><td>Individuals, businesses &amp; institutions</td><td>Project-based</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="closing">
+  <p class="label">Contact</p>
+</section>
+
+</main>
+<div class="hud" aria-live="polite"></div>
+<script>
+(() => {
+  const root = document.documentElement;
+  // chronos-deck.html?look=day opens it in Day.
+  const look = new URLSearchParams(location.search).get("look");
+  if (look === "day" || look === "night") root.dataset.look = look;
+  const slides = [...document.querySelectorAll(".deck > section")];
+  const hud = document.querySelector(".hud");
+  const logo = "../../logo/svg/";
+  const wordmarks =
+    `<img class="wordmark white" src="${logo}chronos-wordmark-white.svg" alt="Chronos">` +
+    `<img class="wordmark red" src="${logo}chronos-wordmark-red.svg" alt="Chronos">`;
+  const gear = `<img class="gear" src="${logo}chronos-mark-red.svg" alt="">`;
+  // The closing's fixed parts: the homepage's headline and the contacts
+  // (src/data/identity.js on the website).
+  const contacts = [
+    ["Email", "team@chronosleb.com"],
+    ["Phone", "+961 71 170 226"],
+    ["Website", "chronosleb.com"],
+    ["Address", "VFWM+H44, Makdisi, Beirut"],
+  ];
+
+  slides.forEach((s, i) => {
+    if (s.matches(".cover, .closing")) {
+      s.insertAdjacentHTML("afterbegin", gear + `<div class="top-mark">${wordmarks}</div>`);
+    } else {
+      s.insertAdjacentHTML("beforeend",
+        `<div class="foot">${wordmarks}<span class="site">${root.dataset.footer || ""}</span>` +
+        `<span class="num">${i + 1}</span></div>`);
+    }
+    if (s.matches(".closing")) {
+      s.insertAdjacentHTML("beforeend",
+        `<p class="sign-off">Build it here</p><dl class="contacts">` +
+        contacts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("") + "</dl>");
+    }
+  });
+
+  let at = 0;
+  const show = (n) => {
+    at = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle("on", i === at));
+    hud.textContent = `${at + 1} / ${slides.length}`;
+    history.replaceState(null, "", `#${at + 1}`);
+  };
+  const fit = () => {
+    root.style.setProperty("--scale", Math.min(innerWidth / 1280, innerHeight / 720));
+  };
+
+  addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) show(at + 1);
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) show(at - 1);
+    else if (k === "Home") show(0);
+    else if (k === "End") show(slides.length - 1);
+    else if (k === "l" || k === "L") root.dataset.look = root.dataset.look === "day" ? "night" : "day";
+    else if (k === "f" || k === "F") {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else root.requestFullscreen();
+    } else return;
+    e.preventDefault();
+  });
+  addEventListener("click", (e) => show(e.clientX < innerWidth / 3 ? at - 1 : at + 1));
+  addEventListener("resize", fit);
+  fit();
+  show(parseInt(location.hash.slice(1), 10) - 1 || 0);
+})();
+</script>
+</body>
+</html>
