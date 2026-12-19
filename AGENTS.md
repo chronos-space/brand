@@ -49,6 +49,7 @@ colours, logos and fonts (`scripts/check_website.py`).
 |---|---|
 | Install | `sudo apt install librsvg2-bin` (or `brew install librsvg`), `pip install pillow fonttools brotli` |
 | Rebuild every generated file | `python3 scripts/build.py` |
+| Rebuild the slide and document templates | `python3 scripts/build_slides.py`, `python3 scripts/build_documents.py` (also need `pip install python-pptx python-docx openpyxl`, LibreOffice and Chrome for the previews; see each folder's README) |
 | Check the website matches the kit | `python3 scripts/check_website.py` (`--ref main` for what's live, `--website ../website` for a local checkout) |
 | **Before every push** | `python3 scripts/build.py`, look at the changed PNGs, then `python3 scripts/check_website.py` |
 
@@ -60,6 +61,8 @@ logo/png/      generated PNGs; logo/icons/: generated avatars and icons
 colours/       colours.json (source: the team's palette) and colours.css (generated)
 fonts/         the web fonts and their licences
 templates/     generated social and banner templates; email-signature.html (by hand)
+templates/slides/      the slide template (.pptx), the HTML deck, AI-BRIEF.md (build_slides.py)
+templates/documents/   letterhead, proposal, report, invoice, certificate, cards, profile (build_documents.py)
 scripts/       build.py (builds everything), check_website.py (the website
                still matches the kit), trace.py (traced the logos)
 source/        the original raster the logos were traced from

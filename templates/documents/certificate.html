@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronos certificate</title>
+<!--
+  A Chronos certificate of completion: A4 landscape, edge to edge. Open it in
+  Chrome or Edge, pick the program, click any outlined text to change it,
+  then Print > Save as PDF (Margins None or Default, Background graphics on).
+  What you type stays in this browser. The programs' names, themes and
+  descriptions are the website's own (src/data/programs.js and work.js).
+-->
+<link rel="stylesheet" href="chronos-print.css">
+<style>
+  .cert {
+    display: grid;
+    grid-template-columns: 84mm 1fr;
+    padding: 0;
+  }
+
+  /* The Night side: the wordmark, the gear, the certificate's number. */
+  .side {
+    position: relative;
+    overflow: hidden;
+    padding: 17mm 14mm 15mm 16mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .side .wordmark {
+    width: 40mm;
+  }
+
+  .side .gear {
+    position: absolute;
+    left: -30mm;
+    bottom: -26mm;
+    width: 132mm;
+    max-width: none;
+    opacity: 0.09;
+  }
+
+  .side .verify {
+    position: relative;
+    margin-top: auto;
+    font-size: 7.6pt;
+    line-height: 1.5;
+    color: var(--night-muted);
+  }
+
+  .side .verify .label {
+    margin-bottom: 1.6mm;
+  }
+
+  .side .code {
+    display: block;
+    margin-bottom: 3mm;
+    font: 700 11pt/1.2 var(--text);
+    letter-spacing: 0.04em;
+    color: var(--night-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The paper side. */
+  .main {
+    position: relative;
+    padding: 18mm 22mm 15mm 20mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .main .kind {
+    margin-bottom: 15mm;
+  }
+
+  .main .intro {
+    margin: 0 0 3mm;
+    font-size: 11pt;
+    color: var(--muted);
+  }
+
+  .main .name {
+    margin: 0 0 5mm;
+    font-size: 52pt;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  .main .program {
+    margin: 0;
+    font-size: 22pt;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  .main .theme {
+    margin: 1.4mm 0 0;
+    font: italic 400 15pt/1.2 var(--serif);
+    color: var(--red);
+  }
+
+  .main .about {
+    max-width: 150mm;
+    margin: 5mm 0 0;
+    font-size: 9.4pt;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .main .facts {
+    display: flex;
+    gap: 14mm;
+    margin-top: auto;
+    padding-top: 5mm;
+    border-top: 0.5pt solid var(--rule);
+  }
+
+  .main .signatures {
+    margin-top: 9mm;
+    gap: 14mm;
+  }
+
+  .main .signature .line {
+    height: 13mm;
+  }
+
+  /* Empty optional fields: a hint on screen, nothing on paper. */
+  @media screen {
+    [data-optional]:empty::before {
+      content: attr(data-hint);
+      color: var(--rule);
+    }
+  }
+
+  @media print {
+    .facts > div:has(> dd:empty) {
+      display: none;
+    }
+  }
+
+  .toolbar select {
+    font: 600 13px/1 var(--text);
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--night-rule);
+    background: var(--night-surface);
+    color: var(--night-ink);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+</style>
+</head>
+<body class="pages" data-doc="certificate">
+
+<div class="toolbar">
+  <img class="wordmark" src="../../logo/svg/chronos-wordmark-white.svg" alt="Chronos">
+  <span class="title">Certificate</span>
+  <label class="option">Program
+    <select id="program" aria-label="Program">
+      <option value="pre-university">Pre-University Program</option>
+      <option value="applied-skills">Applied Skills Training</option>
+      <option value="product-development">Product Development</option>
+      <option value="other">Other (type it)</option>
+    </select>
+  </label>
+  <span class="hint">Click any outlined text to change it. Print: Save as PDF, Landscape, Margins None, Background graphics on.</span>
+  <span class="actions">
+    <button type="button" data-action="reset">Reset</button>
+    <button type="button" class="primary" data-action="print">Print or save PDF</button>
+  </span>
+</div>
+
+<main class="desk">
+  <section class="page landscape cert">
+    <aside class="side night">
+      <img class="wordmark" src="../../logo/svg/chronos-wordmark-white.svg" alt="Chronos">
+      <img class="gear" src="../../logo/svg/chronos-mark-white.svg" alt="">
+      <div class="verify">
+        <span class="label">Certificate no.</span>
+        <span class="code" data-field="code">CHR-PU-2026-0001</span>
+        To verify this certificate, write to team@chronosleb.com with its number.
+      </div>
+    </aside>
+
+    <div class="main">
+      <span class="label mark kind">Certificate of completion</span>
+      <p class="intro">This certifies that</p>
+      <h1 class="name" data-field="name">Name Surname</h1>
+      <p class="intro">has completed</p>
+      <h2 class="program" data-field="program">Pre-University Program</h2>
+      <p class="theme" data-field="theme" data-optional data-hint="Theme (optional)">Explore your future.</p>
+      <p class="about" data-field="about" data-optional data-hint="What it covered (optional)">A two-month weekend program in which students, in teams of up to three, design, build and test one project combining programming, engineering design, 3D design and printing, electronics, AI and robotics.</p>
+
+      <dl class="facts">
+        <div><dt>Dates</dt><dd data-field="dates">December 2026 – February 2027</dd></div>
+        <div><dt>Duration</dt><dd data-field="duration">2 months</dd></div>
+        <div><dt>Hours</dt><dd data-field="hours" data-optional data-hint="Optional"></dd></div>
+        <div><dt>Where</dt><dd data-field="where">Chronos lab, Beirut</dd></div>
+      </dl>
+
+      <div class="signatures">
+        <div class="signature">
+          <div class="line"></div>
+          <div class="who" data-field="sign1-name">Name Surname</div>
+          <div class="what" data-field="sign1-title">Title, Chronos</div>
+        </div>
+        <div class="signature">
+          <div class="line"></div>
+          <div class="who" data-field="sign2-name">Name Surname</div>
+          <div class="what" data-field="sign2-title">Title, Chronos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // The programs a certificate can be for, in the website's words
+  // (src/data/programs.js; the Pre-University Program's description is its
+  // summary on the Work page, src/data/work.js). Consulting is a service,
+  // not a course, so it isn't here.
+  const PROGRAMS = {
+    "pre-university": {
+      program: "Pre-University Program",
+      theme: "Explore your future.",
+      about: "A two-month weekend program in which students, in teams of up to three, design, build and test one project combining programming, engineering design, 3D design and printing, electronics, AI and robotics.",
+      duration: "2 months",
+      code: "CHR-PU-",
+    },
+    "applied-skills": {
+      program: "Applied Skills Training",
+      theme: "Knowledge into practice.",
+      about: "Hands-on, theory-backed training in mechanical, electrical and electromechanical engineering, programming, architecture and civil engineering, and media.",
+      duration: "2–3 months per module",
+      code: "CHR-AS-",
+    },
+    "product-development": {
+      program: "Product Development",
+      theme: "From ideas to production.",
+      about: "Chronos develops products and incubates startups through two complementary paths: supporting university students in transforming their projects into viable products, and initiating its own projects that become new startups in Lebanon.",
+      duration: "Project development",
+      code: "CHR-PD-",
+    },
+  };
+  const select = document.getElementById("program");
+  const saved = localStorage.getItem("chronos-doc:certificate:program-choice");
+  if (saved) select.value = saved;
+  select.addEventListener("change", () => {
+    localStorage.setItem("chronos-doc:certificate:program-choice", select.value);
+    const p = PROGRAMS[select.value];
+    if (!p) {
+      const el = document.querySelector('[data-field="program"]');
+      el.focus();
+      return;
+    }
+    for (const field of ["program", "theme", "about", "duration"]) {
+      const el = document.querySelector(`[data-field="${field}"]`);
+      el.textContent = p[field];
+      el.dispatchEvent(new Event("input"));
+    }
+    const code = document.querySelector('[data-field="code"]');
+    code.textContent = code.textContent.replace(/^CHR-[A-Z]{2}-/, p.code);
+    code.dispatchEvent(new Event("input"));
+  });
+</script>
+<script src="chronos-fill.js"></script>
+</body>
+</html>

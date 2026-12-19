@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronos business card</title>
+<!--
+  The Chronos business card, ready for a print shop: 85 × 55 mm, with 3 mm
+  of bleed on every side (the PDF's pages are 91 × 61 mm), the text inside
+  a 4 mm safe margin. Page 1 is the front (your details, on white), page 2
+  the back (the gear on Night).
+
+  Open it in Chrome or Edge, click the outlined text to type your name,
+  title, phone and email, then Print > Save as PDF with Margins None and
+  Background graphics on. Tick "Crop marks" first if the print shop asks for
+  them. What you type stays in this browser.
+
+  business-card-front.svg and business-card-back.svg are the same design
+  (scripts/build_documents.py writes them): keep the two in step.
+-->
+<link rel="stylesheet" href="chronos-print.css">
+<style id="card-page">
+  @page card {
+    size: 91mm 61mm;
+    margin: 0;
+  }
+</style>
+<style>
+  /* One page per side: the card with its bleed. */
+  .sheet-card {
+    page: card;
+    position: relative;
+    width: 91mm;
+    height: 61mm;
+    overflow: hidden;
+    break-after: page;
+  }
+
+  .sheet-card:last-child {
+    break-after: auto;
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    width: 91mm;
+    height: 61mm;
+    overflow: hidden;
+  }
+
+  /* Front: Day, white. Positions are from the bleed edge (trim at 3 mm,
+     safe area at 7 mm). */
+  .front {
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .front .wordmark {
+    position: absolute;
+    left: 7.5mm;
+    top: 8mm;
+    width: 27mm;
+  }
+
+  .front .who {
+    position: absolute;
+    left: 7.5mm;
+    right: 7.5mm;
+    top: 29mm;
+  }
+
+  .front .name {
+    margin: 0;
+    font: 800 12pt/1 var(--display);
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+
+  .front .title {
+    margin: 1.3mm 0 0;
+    font: 500 6.6pt/1.2 var(--text);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .front .rule {
+    position: absolute;
+    left: 7.5mm;
+    right: 7.5mm;
+    top: 43.6mm;
+    margin: 0;
+    border-top: 0.35pt solid var(--rule);
+  }
+
+  .front .contacts {
+    position: absolute;
+    left: 7.5mm;
+    right: 7.5mm;
+    top: 46.4mm;
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    gap: 1mm 4mm;
+    font: 600 6.1pt/1.25 var(--text);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .front .contacts .quiet {
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  /* Back: Night, the white gear, the address of the website. */
+  .back {
+    background: var(--night);
+  }
+
+  .back .gear {
+    position: absolute;
+    left: 50%;
+    top: 26.4mm;
+    width: 15.6mm;
+    transform: translate(-50%, -50%);
+  }
+
+  .back .web {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 46.6mm;
+    text-align: center;
+    font: 800 5.2pt/1 var(--text);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--night-muted);
+  }
+
+  /* Crop marks (optional): the page grows by 7 mm a side, and hairlines
+     mark the trim outside the bleed. */
+  .marks .sheet-card {
+    width: 105mm;
+    height: 75mm;
+  }
+
+  .marks .face {
+    inset: 7mm auto auto 7mm;
+  }
+
+  .crop {
+    display: none;
+  }
+
+  .marks .crop {
+    display: block;
+    position: absolute;
+    background: #000;
+  }
+
+  /* Screen: the cards shown larger, with the trim and safe lines. */
+  @media screen {
+    .desk {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+    }
+
+    .sheet-card {
+      zoom: 1.9;
+      box-shadow:
+        0 0.5px 1px rgb(11 22 29 / 10%),
+        0 5px 16px rgb(11 22 29 / 14%);
+      background: #fff;
+    }
+
+    .guide {
+      position: absolute;
+      pointer-events: none;
+      border: 0.2mm dashed rgb(156 50 49 / 55%);
+    }
+
+    .guide.trim {
+      inset: 3mm;
+    }
+
+    .guide.safe {
+      inset: 7mm;
+      border-color: rgb(60 130 162 / 45%);
+    }
+
+    .marks .guide.trim {
+      inset: 10mm;
+    }
+
+    .marks .guide.safe {
+      inset: 14mm;
+    }
+
+    .caption {
+      flex-basis: 100%;
+      max-width: 900px;
+      margin: 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .caption i {
+      font-style: normal;
+      color: var(--red);
+    }
+
+    .caption b {
+      color: #3c82a2;
+      font-weight: 600;
+    }
+
+    .hide-guides .guide {
+      display: none;
+    }
+  }
+
+  @media print {
+    .guide,
+    .caption {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body class="pages" data-doc="business-card">
+
+<div class="toolbar">
+  <img class="wordmark" src="../../logo/svg/chronos-wordmark-white.svg" alt="Chronos">
+  <span class="title">Business card</span>
+  <span class="hint">Click the outlined text to type your details. Print: Save as PDF, Margins None, Background graphics on.</span>
+  <label class="option"><input type="checkbox" id="marks"> Crop marks</label>
+  <label class="option"><input type="checkbox" id="guides" checked> Guides</label>
+  <span class="actions">
+    <button type="button" data-action="reset">Reset</button>
+    <button type="button" class="primary" data-action="print">Print or save PDF</button>
+  </span>
+</div>
+
+<main class="desk">
+  <section class="sheet-card" aria-label="Front">
+    <div class="face front">
+      <img class="wordmark" src="../../logo/svg/chronos-wordmark-red.svg" alt="Chronos">
+      <div class="who">
+        <p class="name" data-field="name">Name Surname</p>
+        <p class="title" data-field="title">Title</p>
+      </div>
+      <hr class="rule">
+      <div class="contacts">
+        <span data-field="phone">+961 71 170 226</span>
+        <span data-field="email">team@chronosleb.com</span>
+        <span class="quiet">chronosleb.com</span>
+        <span class="quiet">VFWM+H44, Makdisi, Beirut</span>
+      </div>
+    </div>
+    <i class="guide trim"></i><i class="guide safe"></i>
+  </section>
+
+  <section class="sheet-card" aria-label="Back">
+    <div class="face back">
+      <img class="gear" src="../../logo/svg/chronos-mark-white.svg" alt="Chronos">
+      <div class="web">chronosleb.com</div>
+    </div>
+    <i class="guide trim"></i><i class="guide safe"></i>
+  </section>
+
+  <p class="caption">Shown larger than life. <i>Red dashes</i>: where the card is cut (85 × 55 mm); colour beyond them is bleed. <b>Blue dashes</b>: keep text inside.</p>
+</main>
+
+<script>
+  // Crop marks: hairlines 0.25 pt, 5 mm long, 2 mm clear of the bleed.
+  const marks = document.getElementById("marks");
+  const guides = document.getElementById("guides");
+  const pageStyle = document.getElementById("card-page");
+  function drawMarks() {
+    document.querySelectorAll(".sheet-card").forEach((sheet) => {
+      sheet.querySelectorAll(".crop").forEach((c) => c.remove());
+      // Trim lines at 10 mm and 95 mm across, 10 mm and 65 mm down.
+      const xs = [10, 95], ys = [10, 65];
+      const add = (style) => {
+        const c = document.createElement("i");
+        c.className = "crop";
+        Object.assign(c.style, style);
+        sheet.append(c);
+      };
+      for (const x of xs) {
+        add({ left: `${x}mm`, top: "0", width: "0.25pt", height: "5mm" });
+        add({ left: `${x}mm`, top: "70mm", width: "0.25pt", height: "5mm" });
+      }
+      for (const y of ys) {
+        add({ top: `${y}mm`, left: "0", height: "0.25pt", width: "5mm" });
+        add({ top: `${y}mm`, left: "100mm", height: "0.25pt", width: "5mm" });
+      }
+    });
+  }
+  function applyMarks() {
+    document.body.classList.toggle("marks", marks.checked);
+    pageStyle.textContent = marks.checked
+      ? "@page card { size: 105mm 75mm; margin: 0; }"
+      : "@page card { size: 91mm 61mm; margin: 0; }";
+    if (marks.checked) drawMarks();
+    localStorage.setItem("chronos-doc:business-card:marks", marks.checked ? "1" : "");
+  }
+  const params = new URLSearchParams(location.search);
+  marks.checked = params.has("marks") || localStorage.getItem("chronos-doc:business-card:marks") === "1";
+  marks.addEventListener("change", applyMarks);
+  applyMarks();
+  guides.addEventListener("change", () => document.body.classList.toggle("hide-guides", !guides.checked));
+</script>
+<script src="chronos-fill.js"></script>
+</body>
+</html>
