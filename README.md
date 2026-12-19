@@ -191,7 +191,21 @@ and Outlook let you set one for each). The logos load from this repo's
 `logo/png/` on GitHub, so keep those files where they are: renaming or moving
 them breaks every signature already sent.
 
-Coming once the name and logo are settled: slides and a letterhead.
+### Slides and documents
+
+- **[`templates/slides/`](templates/slides)**: the slide template for
+  PowerPoint, Keynote and Google Slides (`chronos-slides.pptx`, twelve
+  layouts in both looks), an HTML deck, and `AI-BRIEF.md`, the brief to give
+  Claude, ChatGPT or Gemini so the decks they make are on-brand. Claude Code
+  in this repo also has the `chronos-slides` skill.
+- **[`templates/documents/`](templates/documents)**: the letterhead and
+  letter, proposal, report, invoice, certificate, business cards, the
+  company profile and one-pager, memo, minutes and a spreadsheet. Fill-in
+  pages print to PDF from the browser; the Word files open in Google Docs.
+
+Each folder's README says how to use and rebuild them. Real invoices are made
+in the team's invoicing tool (invoices.chronosleb.com), which prints the same
+sheet as `templates/documents/invoice.html`.
 
 ## Changing the kit
 

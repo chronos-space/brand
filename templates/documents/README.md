@@ -22,6 +22,7 @@ page headlines of chronosleb/chronos-website). What isn't known yet is in
 | [`letterhead.pdf`](letterhead.pdf) | The blank letterhead, to print on | Any printer |
 | [`proposal.html`](proposal.html) | A proposal or quotation: cover, summary, about Chronos, scope, deliverables, timeline, price (totals add up as you type), terms, signatures | Chrome or Edge |
 | [`proposal.docx`](proposal.docx) | The same proposal in Word | Word, Google Docs |
+| [`invoice.html`](invoice.html) | An invoice, quote or receipt when the invoicing tool isn't at hand: the same sheet invoices.chronosleb.com prints. Lines add up as you type | Chrome or Edge |
 | [`report.docx`](report.docx) | Project and student reports: cover, contents, headings, figure and table captions, a styled table, a callout | Word, Google Docs |
 | [`certificate.html`](certificate.html) | Certificates of completion for the programs: pick the program, type the name, dates and signatories. A4 landscape, edge to edge | Chrome or Edge |
 | [`certificate-sample.pdf`](certificate-sample.pdf) | A sample (the name and number are examples) | |
