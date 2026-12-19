@@ -15,6 +15,7 @@
 *.webp binary
 *.ico binary
 *.pdf binary
+*.pptx binary
 *.zip binary
 *.gz binary
 *.glb binary
