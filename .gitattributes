@@ -17,6 +17,7 @@
 *.pdf binary
 *.docx binary
 *.xlsx binary
+*.pptx binary
 *.zip binary
 *.gz binary
 *.glb binary
